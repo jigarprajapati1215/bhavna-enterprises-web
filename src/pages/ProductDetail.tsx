@@ -1,0 +1,385 @@
+import { useMemo, useState } from 'react';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
+import {
+  ArrowLeft,
+  Camera,
+  Download,
+  Info,
+  MessageCircle,
+  Plus,
+  Search,
+  Wrench,
+  X,
+} from 'lucide-react';
+import CategoryArt from '../components/CategoryArt';
+import ProductCard from '../components/ProductCard';
+import { CATEGORIES, getCategory } from '../data/categories';
+import { INDUSTRIES } from '../data/industries';
+import { waLink } from '../data/contact';
+import { useEnquiry } from '../lib/enquiry';
+
+export default function ProductDetail() {
+  const { slug = '' } = useParams();
+  const [params] = useSearchParams();
+  const category = getCategory(slug);
+  const { add } = useEnquiry();
+  const [filter, setFilter] = useState(params.get('size') ?? '');
+
+  const sizes = useMemo(() => {
+    if (!category) return [];
+    const f = filter.trim().toLowerCase();
+    if (!f) return category.sizes;
+    return category.sizes.filter(
+      (s) =>
+        s.label.toLowerCase().includes(f) ||
+        (s.note ?? '').toLowerCase().includes(f) ||
+        s.materials.join(' ').toLowerCase().includes(f),
+    );
+  }, [category, filter]);
+
+  if (!category) {
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-16 text-center">
+        <h1 className="text-2xl font-extrabold text-navy">Category not found</h1>
+        <p className="mt-2 text-sm text-slate-600">
+          We may still make it — browse all 21 categories or message us.
+        </p>
+        <Link
+          to="/products"
+          className="mt-4 inline-flex items-center gap-2 rounded-xl bg-navy px-5 py-3 text-sm font-bold text-white"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Back to products
+        </Link>
+      </div>
+    );
+  }
+
+  const related = CATEGORIES.filter(
+    (c) => c.slug !== category.slug && c.industries.some((i) => category.industries.includes(i)),
+  ).slice(0, 4);
+
+  const quote = (size?: string, material?: string) =>
+    waLink(
+      `Hello Bhavna Group, I need a quote for:\n${category.name}${size ? `\nSize: ${size} mm` : ''}${
+        material ? `\nMaterial: ${material}` : ''
+      }\nPlease share price and availability.`,
+    );
+
+  return (
+    <>
+      {/* Header */}
+      <section className="border-b border-slate-200 bg-surface">
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
+          <nav className="flex items-center gap-2 text-xs text-slate-500" aria-label="Breadcrumb">
+            <Link to="/" className="hover:text-accent">
+              Home
+            </Link>
+            <span>/</span>
+            <Link to="/products" className="hover:text-accent">
+              Products
+            </Link>
+            <span>/</span>
+            <span className="font-semibold text-navy">{category.name}</span>
+          </nav>
+
+          <div className="mt-4 grid gap-6 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-5">
+              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-4">
+                <CategoryArt slug={category.slug} className="h-48 w-full sm:h-56" />
+              </div>
+            </div>
+            <div className="lg:col-span-7">
+              <h1 className="text-2xl font-extrabold text-navy sm:text-4xl">{category.name}</h1>
+              <p className="mt-1 text-sm font-semibold text-accent sm:text-base">{category.tagline}</p>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+                {category.summary}
+              </p>
+              <dl className="mt-4 grid gap-2 sm:grid-cols-2">
+                <div className="rounded-xl border border-slate-200 bg-white p-3">
+                  <dt className="text-xs font-bold uppercase tracking-wide text-slate-400">
+                    Size range
+                  </dt>
+                  <dd className="mt-0.5 text-sm font-bold text-navy">{category.range}</dd>
+                </div>
+                <div className="rounded-xl border border-slate-200 bg-white p-3">
+                  <dt className="text-xs font-bold uppercase tracking-wide text-slate-400">
+                    How sizes are written
+                  </dt>
+                  <dd className="mt-0.5 text-sm font-bold text-navy">{category.sizeFormat}</dd>
+                </div>
+              </dl>
+              <div className="mt-5 flex flex-wrap gap-2">
+                <a
+                  href={quote()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#128C7E] px-4 py-3 text-sm font-bold text-white hover:bg-[#0f7a6e]"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  WhatsApp quote for {category.short}
+                </a>
+                <Link
+                  to={`/contact?product=${encodeURIComponent(category.name)}#photo`}
+                  className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-3 text-sm font-bold text-white hover:bg-blue-700"
+                >
+                  <Camera className="h-4 w-4" />
+                  Send a photo
+                </Link>
+                <Link
+                  to="/catalogue?print=1"
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-navy hover:border-accent hover:text-accent"
+                >
+                  <Download className="h-4 w-4" />
+                  PDF Catalogue
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="min-w-0 space-y-8 lg:col-span-8">
+            {/* Technical Specifications */}
+            <section>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-lg font-extrabold text-navy sm:text-xl">
+                  Technical Specifications
+                </h2>
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800 ring-1 ring-amber-200">
+                  <Info className="h-3 w-3" />
+                  Illustrative values
+                </span>
+              </div>
+              <div className="mt-3 overflow-hidden rounded-2xl border border-slate-200">
+                <table className="w-full text-left text-sm">
+                  <tbody className="divide-y divide-slate-100">
+                    {category.specs.map((s) => (
+                      <tr key={s.label} className="hover:bg-slate-50">
+                        <th scope="row" className="w-2/5 px-4 py-3 font-semibold text-navy">
+                          {s.label}
+                        </th>
+                        <td className="px-4 py-3 text-slate-600">{s.value}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            {/* Materials */}
+            <section>
+              <h2 className="text-lg font-extrabold text-navy sm:text-xl">Materials</h2>
+              <div className="mt-3 overflow-x-auto rounded-2xl border border-slate-200">
+                <table className="w-full min-w-[520px] text-left text-sm">
+                  <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+                    <tr>
+                      <th className="px-4 py-3">Material</th>
+                      <th className="px-4 py-3">Temperature</th>
+                      <th className="px-4 py-3">Typical use</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {category.materials.map((m) => (
+                      <tr key={m.name} className="hover:bg-slate-50">
+                        <td className="px-4 py-3 font-bold text-navy">{m.name}</td>
+                        <td className="px-4 py-3 text-slate-600">{m.range}</td>
+                        <td className="px-4 py-3 text-slate-600">{m.use}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-2 text-xs text-slate-500">
+                Not sure which compound? Use the{' '}
+                <Link to="/tools?tab=material" className="font-semibold text-accent hover:underline">
+                  Material Selector
+                </Link>
+                .
+              </p>
+            </section>
+
+            {/* Sizes */}
+            <section>
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <h2 className="text-lg font-extrabold text-navy sm:text-xl">
+                    Sizes ({sizes.length})
+                  </h2>
+                  <p className="text-xs text-slate-500">
+                    {category.sizeFormat} · all in mm · illustrative demo sizes
+                  </p>
+                </div>
+                <div className="relative w-full sm:w-64">
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <input
+                    type="text"
+                    value={filter}
+                    onChange={(e) => setFilter(e.target.value)}
+                    placeholder="Filter sizes or materials"
+                    aria-label="Filter sizes"
+                    className="w-full rounded-xl border border-slate-300 py-2 pl-9 pr-8 text-sm text-navy placeholder:text-slate-400 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                  />
+                  {filter && (
+                    <button
+                      type="button"
+                      onClick={() => setFilter('')}
+                      aria-label="Clear size filter"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="mt-3 overflow-hidden rounded-2xl border border-slate-200">
+                <div className="hidden bg-slate-50 px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-slate-500 sm:grid sm:grid-cols-12">
+                  <span className="col-span-4">Size</span>
+                  <span className="col-span-4">Type / standard</span>
+                  <span className="col-span-4 text-right">Quote</span>
+                </div>
+                <ul className="divide-y divide-slate-100">
+                  {sizes.map((s) => (
+                    <li
+                      key={`${s.label}-${s.note ?? ''}`}
+                      className="grid gap-2 px-4 py-3 sm:grid-cols-12 sm:items-center"
+                    >
+                      <div className="sm:col-span-4">
+                        <p className="text-base font-extrabold text-navy">{s.label}</p>
+                        <p className="text-xs text-slate-500">{s.materials.join(' · ')}</p>
+                      </div>
+                      <div className="text-xs text-slate-600 sm:col-span-4">
+                        {s.note ?? 'Standard'}
+                      </div>
+                      <div className="flex flex-wrap gap-2 sm:col-span-4 sm:justify-end">
+                        <a
+                          href={quote(s.label, s.materials[0])}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 rounded-lg bg-[#128C7E] px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-[#0f7a6e]"
+                        >
+                          <MessageCircle className="h-3.5 w-3.5" />
+                          WhatsApp
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            add({
+                              slug: category.slug,
+                              name: category.short,
+                              size: s.label,
+                              material: s.materials[0] ?? '',
+                              qty: 10,
+                            })
+                          }
+                          className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-semibold text-navy hover:border-accent hover:text-accent"
+                        >
+                          <Plus className="h-3.5 w-3.5" />
+                          Add
+                        </button>
+                      </div>
+                    </li>
+                  ))}
+                  {sizes.length === 0 && (
+                    <li className="px-4 py-6 text-center text-sm text-slate-500">
+                      No size matches “{filter}”. We mould custom sizes — ask on WhatsApp.
+                    </li>
+                  )}
+                </ul>
+              </div>
+            </section>
+          </div>
+
+          {/* Sidebar */}
+          <aside className="min-w-0 space-y-6 lg:col-span-4">
+            <div className="rounded-2xl border border-blue-200 bg-blue-50/70 p-4 sm:p-5">
+              <div className="flex items-start gap-2.5">
+                <Wrench className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
+                <div>
+                  <h2 className="text-base font-extrabold text-navy">Custom sizes</h2>
+                  <p className="mt-1 text-sm text-slate-700">{category.custom}</p>
+                  <a
+                    href={waLink(
+                      `Hello Bhavna Group, I need a custom ${category.name}. My size / details: `,
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    Ask for a custom size
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 p-4 sm:p-5">
+              <h2 className="text-base font-extrabold text-navy">Applications</h2>
+              <ul className="mt-2 space-y-1.5 text-sm text-slate-600">
+                {category.applications.map((a) => (
+                  <li key={a} className="flex items-start gap-2">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                    {a}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 p-4 sm:p-5">
+              <h2 className="text-base font-extrabold text-navy">Industries served</h2>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {category.industries.map((key) => {
+                  const ind = INDUSTRIES.find((i) => i.key === key);
+                  if (!ind) return null;
+                  return (
+                    <Link
+                      key={key}
+                      to={`/industries?industry=${key}`}
+                      className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-navy hover:bg-blue-50 hover:text-accent"
+                    >
+                      {ind.name}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 p-4 sm:p-5">
+              <h2 className="text-base font-extrabold text-navy">Measure it right</h2>
+              <p className="mt-1 text-sm text-slate-600">
+                See the illustrated guides for O-rings, oil seals, U seals, flat rings and hoses.
+              </p>
+              <Link
+                to="/tools?tab=measure"
+                className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
+              >
+                Open Measure Guides →
+              </Link>
+            </div>
+          </aside>
+        </div>
+
+        {/* Related */}
+        {related.length > 0 && (
+          <section className="mt-12">
+            <h2 className="text-lg font-extrabold text-navy sm:text-xl">Related categories</h2>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {related.map((c) => (
+                <ProductCard key={c.slug} category={c} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        <p className="mt-8 text-xs leading-relaxed text-slate-500">
+          <strong>Illustrative data:</strong> sizes, technical specifications and material ranges
+          shown here are dummy examples for demonstration. Confirm actual sizes, tolerances and
+          compounds with Bhavna Enterprises before ordering.
+        </p>
+      </div>
+    </>
+  );
+}

@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --color-navy: #0F172A;
+  --color-iblue: #1E3A8A;
+  --color-accent: #2563EB;
+  --color-surface: #F1F5F9;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    color: #0F172A;
+    background-color: #FFFFFF;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Subtle technical grid backgrounds */
+.bg-blueprint {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.bg-grid-light {
+  background-image: linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* ---------------------------------------------------------------------------
+   Animated cut-away keyframes
+--------------------------------------------------------------------------- */
+@keyframes oringSqueeze {
+  0%, 10% { transform: scale(1, 1); }
+  28%, 72% { transform: scale(1.1, 0.895); }
+  90%, 100% { transform: scale(1, 1); }
+}
+
+@keyframes glowPulse {
+  0%, 10% { opacity: 0; }
+  28%, 72% { opacity: 0.95; }
+  90%, 100% { opacity: 0; }
+}
+
+@keyframes flowRight {
+  0% { transform: translateX(0); opacity: 0; }
+  15% { opacity: 1; }
+  75% { opacity: 1; }
+  100% { transform: translateX(64px); opacity: 0; }
+}
+
+@keyframes oilBlock {
+  0% { transform: translateX(0); opacity: 0; }
+  12% { opacity: 1; }
+  55% { transform: translateX(104px); opacity: 1; }
+  72% { transform: translateX(88px); opacity: 0.9; }
+  100% { transform: translateX(76px); opacity: 0; }
+}
+
+@keyframes dustBlock {
+  0% { transform: translateX(0); opacity: 0; }
+  12% { opacity: 1; }
+  55% { transform: translateX(-76px); opacity: 1; }
+  72% { transform: translateX(-62px); opacity: 0.9; }
+  100% { transform: translateX(-52px); opacity: 0; }
+}
+
+@keyframes dashMove {
+  to { stroke-dashoffset: -48; }
+}
+
+@keyframes lipTop {
+  0%, 15%, 100% { transform: rotate(0deg); }
+  40%, 75% { transform: rotate(-2.2deg); }
+}
+
+@keyframes lipBottom {
+  0%, 15%, 100% { transform: rotate(0deg); }
+  40%, 75% { transform: rotate(2.2deg); }
+}
+
+@keyframes rodRecip {
+  0% { transform: translateX(-44px); }
+  55% { transform: translateX(44px); }
+  100% { transform: translateX(-44px); }
+}
+
+@keyframes dirtFade {
+  0%, 55% { opacity: 1; }
+  60%, 90% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes dirtDrop {
+  0%, 8% { opacity: 0; transform: translate(0, 0); }
+  14% { opacity: 1; }
+  32% { opacity: 0; transform: translate(-10px, 22px); }
+  100% { opacity: 0; transform: translate(-10px, 22px); }
+}
+
+@keyframes wiperLip {
+  0%, 100% { transform: rotate(0deg); }
+  25%, 55% { transform: rotate(-4deg); }
+  70% { transform: rotate(0deg); }
+}
+
+.anim-oring { animation: oringSqueeze 5s ease-in-out infinite; }
+.anim-glow { animation: glowPulse 5s ease-in-out infinite; }
+@keyframes flowRightShort {
+  0% { transform: translateX(0); opacity: 0; }
+  15% { opacity: 1; }
+  75% { opacity: 1; }
+  100% { transform: translateX(34px); opacity: 0; }
+}
+
+.anim-flow { animation: flowRight 2.6s linear infinite; }
+.anim-flow-short { animation: flowRightShort 2.6s linear infinite; }
+.anim-oil { animation: oilBlock 3.2s ease-in-out infinite; }
+.anim-dust { animation: dustBlock 3s ease-in-out infinite; }
+.anim-dash { animation: dashMove 1.4s linear infinite; }
+.anim-lip-top { animation: lipTop 4s ease-in-out infinite; }
+.anim-lip-bottom { animation: lipBottom 4s ease-in-out infinite; }
+.anim-rod { animation: rodRecip 4s ease-in-out infinite; }
+.anim-dirt { animation: dirtFade 4s linear infinite; }
+.anim-dirt-drop { animation: dirtDrop 2.1s ease-in infinite; }
+.anim-wiper-lip { animation: wiperLip 4s ease-in-out infinite; }
+
+.anim-paused * {
+  animation-play-state: paused !important;
+}
+
+/* ---------------------------------------------------------------------------
+   Print styles — PDF catalogue
+--------------------------------------------------------------------------- */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 12mm 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-sheet {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .print-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+}
