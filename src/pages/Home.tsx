@@ -1,3 +1,4 @@
+import { useCallback, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -12,14 +13,16 @@ import {
   MapPin,
   MessageCircle,
   Phone,
-  Ruler,
   Search,
   ShieldCheck,
   Truck,
   Wrench,
 } from 'lucide-react';
 import SizeFinder from '../components/SizeFinder';
-import ProductCard from '../components/ProductCard';
+import HomeProductCard from '../components/HomeProductCard';
+import CategoryMarquee from '../components/CategoryMarquee';
+import PartsBackground from '../components/PartsBackground';
+import Reveal from '../components/Reveal';
 import MaterialSelector from '../components/MaterialSelector';
 import Cutaways from '../components/Cutaways';
 import IndustryTabs from '../components/IndustryTabs';
@@ -27,6 +30,7 @@ import ReelsSection from '../components/ReelsSection';
 import CustomerWall, { CustomerDisclaimer } from '../components/CustomerWall';
 import { CATEGORIES } from '../data/categories';
 import { CONTACT, waLink } from '../data/contact';
+import { prefersReducedMotion } from '../lib/motion';
 
 const TRUST = [
   { icon: ShieldCheck, title: 'Since 1970', text: 'Over five decades in industrial rubber' },
@@ -52,20 +56,14 @@ const TOOLS = [
     to: '/tools?tab=cutaways',
     icon: Layers,
     title: 'Animated Cut-Aways',
-    text: 'Watch how an O-ring, oil seal, U seal and wiper actually seal.',
-  },
-  {
-    to: '/tools?tab=measure',
-    icon: Ruler,
-    title: 'Measure Guides',
-    text: 'Step-by-step illustrated guides: O-ring, oil seal, U seal, flat ring and hose.',
+    text: 'Watch an O-ring, oil seal, U seal, wiper and star coupling at work in 3D.',
   },
 ];
 
 const STEPS = [
   {
     title: 'Find or measure the size',
-    text: 'Use the Size Finder, or measure your old part with the illustrated guides.',
+    text: 'Use the Size Finder, or measure your old part with a vernier caliper.',
   },
   {
     title: 'Send the size or a photo',
@@ -77,36 +75,39 @@ const STEPS = [
   },
 ];
 
+/** Each of these needs a photo at /images/featured/<slug>.jpg. */
+const FEATURED_COUNT = 8;
+
 export default function Home() {
+  const [show3d, setShow3d] = useState(() => !prefersReducedMotion());
+  const slot = useRef<HTMLDivElement>(null);
+  const fallBackToPhoto = useCallback(() => setShow3d(false), []);
+
   return (
-    <>
+    <div className="parts-backdrop">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-navy text-white">
+      <section className="hero-steel relative overflow-hidden bg-navy text-white">
         <div className="absolute inset-0 bg-blueprint" />
-        <img
-          src="/images/hero-seals.jpg"
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover opacity-15 lg:hidden"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/92 to-navy/60" />
         <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-14">
           <div className="grid gap-6 lg:grid-cols-12 lg:gap-y-10">
-            <div className="lg:col-span-7">
+            <div className="anim-rise lg:col-span-7">
               <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-blue-200 ring-1 ring-white/15">
                 Since {CONTACT.est} · {CONTACT.city}
               </span>
-              <h1 className="mt-4 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
+              <h1 className="mt-4 text-balance text-4xl font-extrabold leading-[1.05] sm:text-5xl lg:text-6xl">
                 Industrial rubber seals and moulded parts,{' '}
                 <span className="text-blue-400">made to your size.</span>
               </h1>
             </div>
 
-            <div className="order-3 lg:order-none lg:col-span-7">
+            <div
+              className="anim-rise order-3 lg:order-none lg:col-span-7"
+              style={{ animationDelay: '120ms' }}
+            >
               <p className="max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
                 Bhavna Enterprises (Bhavna Group) supplies O rings, oil seals, hydraulic seals,
-                gaskets, couplings, bellows and custom rubber parts to industries across India.
-                Type a size, send a photo or share a drawing — we quote fast.
+                gaskets, couplings, bellows and custom rubber parts to industries across India. Type
+                a size, send a photo or share a drawing — we quote fast.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link
@@ -135,15 +136,23 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="hidden lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:block lg:self-center">
-              <img
-                src="/images/hero-seals.jpg"
-                alt="Assortment of rubber O rings, oil seals, gaskets and rubber sheet"
-                className="w-full rounded-2xl shadow-2xl ring-1 ring-white/20"
-              />
+            <div
+              ref={slot}
+              className="order-1 h-52 sm:h-72 lg:order-none lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:h-auto lg:min-h-[420px] lg:content-center"
+            >
+              {!show3d && (
+                <img
+                  src="/images/hero-seals.jpg"
+                  alt="Assortment of rubber O rings, oil seals, gaskets and rubber sheet"
+                  className="anim-fade h-full w-full rounded-2xl object-cover shadow-2xl ring-1 ring-white/20 lg:h-auto"
+                />
+              )}
             </div>
 
-            <div className="order-2 lg:order-none lg:col-span-12 lg:row-start-3">
+            <div
+              className="anim-rise order-2 lg:order-none lg:col-span-12 lg:row-start-3"
+              style={{ animationDelay: '200ms' }}
+            >
               <SizeFinder variant="hero" />
             </div>
           </div>
@@ -153,8 +162,8 @@ export default function Home() {
       {/* Trust strip */}
       <section className="border-b border-slate-200 bg-surface">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 py-6 sm:px-6 lg:grid-cols-4 lg:px-8">
-          {TRUST.map((t) => (
-            <div key={t.title} className="flex items-start gap-3">
+          {TRUST.map((t, i) => (
+            <Reveal key={t.title} delay={i * 80} className="flex items-start gap-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-accent ring-1 ring-slate-200">
                 <t.icon className="h-5 w-5" />
               </span>
@@ -162,7 +171,7 @@ export default function Home() {
                 <p className="text-sm font-bold text-navy">{t.title}</p>
                 <p className="text-xs leading-snug text-slate-600">{t.text}</p>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -172,7 +181,7 @@ export default function Home() {
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="text-xs font-bold uppercase tracking-wide text-accent">Products</p>
-            <h2 className="mt-1 text-2xl font-extrabold text-navy sm:text-3xl">
+            <h2 className="mt-1 text-3xl font-extrabold text-navy sm:text-4xl">
               21 product categories, one supplier
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-slate-600 sm:text-base">
@@ -188,11 +197,17 @@ export default function Home() {
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {CATEGORIES.slice(0, 8).map((c) => (
-            <ProductCard key={c.slug} category={c} />
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+          {CATEGORIES.slice(0, FEATURED_COUNT).map((c, i) => (
+            <Reveal key={c.slug} delay={(i % 4) * 80}>
+              <HomeProductCard category={c} />
+            </Reveal>
           ))}
         </div>
+        <Reveal className="mt-8">
+          <p className="mb-2 text-sm font-bold text-navy">Also in our range</p>
+          <CategoryMarquee categories={CATEGORIES.slice(FEATURED_COUNT)} />
+        </Reveal>
         <div className="mt-6 text-center">
           <Link
             to="/products"
@@ -208,28 +223,29 @@ export default function Home() {
       <section className="bg-surface py-12 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-bold uppercase tracking-wide text-accent">Sales tools</p>
-          <h2 className="mt-1 text-2xl font-extrabold text-navy sm:text-3xl">
+          <h2 className="mt-1 text-3xl font-extrabold text-navy sm:text-4xl">
             Find the right part without a catalogue
           </h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {TOOLS.map((t) => (
-              <Link
-                key={t.to}
-                to={t.to}
-                className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-accent hover:shadow-md"
-              >
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-accent">
-                  <t.icon className="h-5 w-5" />
-                </span>
-                <h3 className="mt-4 text-base font-bold text-navy group-hover:text-accent">
-                  {t.title}
-                </h3>
-                <p className="mt-1 flex-1 text-sm text-slate-600">{t.text}</p>
-                <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-accent">
-                  Open tool
-                  <ArrowRight className="h-4 w-4" />
-                </span>
-              </Link>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {TOOLS.map((t, i) => (
+              <Reveal key={t.to} delay={i * 80} className="grid">
+                <Link
+                  to={t.to}
+                  className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-lg"
+                >
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-accent transition duration-300 group-hover:scale-110 group-hover:bg-accent group-hover:text-white">
+                    <t.icon className="h-5 w-5" />
+                  </span>
+                  <h3 className="mt-4 text-base font-bold text-navy group-hover:text-accent">
+                    {t.title}
+                  </h3>
+                  <p className="mt-1 flex-1 text-sm text-slate-600">{t.text}</p>
+                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-accent">
+                    Open tool
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </Link>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -239,7 +255,7 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="mb-6 max-w-2xl">
           <p className="text-xs font-bold uppercase tracking-wide text-accent">Material Selector</p>
-          <h2 className="mt-1 text-2xl font-extrabold text-navy sm:text-3xl">
+          <h2 className="mt-1 text-3xl font-extrabold text-navy sm:text-4xl">
             Not sure which rubber? Pick the fluid and temperature
           </h2>
           <p className="mt-2 text-sm text-slate-600 sm:text-base">
@@ -247,7 +263,9 @@ export default function Home() {
             reason in one line.
           </p>
         </div>
-        <MaterialSelector />
+        <Reveal>
+          <MaterialSelector />
+        </Reveal>
       </section>
 
       {/* How to order */}
@@ -255,20 +273,24 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5">
-              <p className="text-xs font-bold uppercase tracking-wide text-blue-300">How to order</p>
-              <h2 className="mt-1 text-2xl font-extrabold sm:text-3xl">
+              <p className="text-xs font-bold uppercase tracking-wide text-blue-300">
+                How to order
+              </p>
+              <h2 className="mt-1 text-3xl font-extrabold sm:text-4xl">
                 Three steps from size to dispatch
               </h2>
               <ol className="mt-6 space-y-4">
                 {STEPS.map((s, i) => (
-                  <li key={s.title} className="flex items-start gap-3">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold">
-                      {i + 1}
-                    </span>
-                    <div>
-                      <p className="font-bold">{s.title}</p>
-                      <p className="text-sm text-slate-300">{s.text}</p>
-                    </div>
+                  <li key={s.title}>
+                    <Reveal delay={i * 140} className="flex items-start gap-3">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold">
+                        {i + 1}
+                      </span>
+                      <div>
+                        <p className="font-bold">{s.title}</p>
+                        <p className="text-sm text-slate-300">{s.text}</p>
+                      </div>
+                    </Reveal>
                   </li>
                 ))}
               </ol>
@@ -291,7 +313,7 @@ export default function Home() {
                 </a>
               </div>
             </div>
-            <div className="lg:col-span-7">
+            <Reveal className="lg:col-span-7">
               <img
                 src="/images/moulding-shop.jpg"
                 alt="Rubber moulding press with steel moulds and trays of moulded rubber parts"
@@ -302,7 +324,7 @@ export default function Home() {
                 Illustrative image of a rubber moulding shop. Manufacturing unit: {CONTACT.unit},{' '}
                 {CONTACT.city}.
               </p>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -310,16 +332,20 @@ export default function Home() {
       {/* Cutaways */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="mb-6 max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-wide text-accent">Animated Cut-Aways</p>
-          <h2 className="mt-1 text-2xl font-extrabold text-navy sm:text-3xl">
-            See how a seal actually works
+          <p className="text-xs font-bold uppercase tracking-wide text-accent">
+            Animated Cut-Aways
+          </p>
+          <h2 className="mt-1 text-3xl font-extrabold text-navy sm:text-4xl">
+            See how each part actually works
           </h2>
           <p className="mt-2 text-sm text-slate-600 sm:text-base">
-            Four animated cross-sections — O-ring, oil seal, U seal and wiper — to share with your
-            maintenance or purchase team.
+            Five 3D animations — O-ring, oil seal, U seal, wiper and star coupling — to share with
+            your maintenance or purchase team.
           </p>
         </div>
-        <Cutaways />
+        <Reveal>
+          <Cutaways />
+        </Reveal>
       </section>
 
       {/* Industries */}
@@ -328,7 +354,7 @@ export default function Home() {
           <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
             <div className="max-w-2xl">
               <p className="text-xs font-bold uppercase tracking-wide text-accent">Industries</p>
-              <h2 className="mt-1 text-2xl font-extrabold text-navy sm:text-3xl">
+              <h2 className="mt-1 text-3xl font-extrabold text-navy sm:text-4xl">
                 What each industry buys from us
               </h2>
               <p className="mt-2 text-sm text-slate-600 sm:text-base">
@@ -343,7 +369,9 @@ export default function Home() {
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-          <IndustryTabs />
+          <Reveal>
+            <IndustryTabs />
+          </Reveal>
         </div>
       </section>
 
@@ -352,7 +380,7 @@ export default function Home() {
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="text-xs font-bold uppercase tracking-wide text-accent">Instagram Reels</p>
-            <h2 className="mt-1 text-2xl font-extrabold text-navy sm:text-3xl">
+            <h2 className="mt-1 text-3xl font-extrabold text-navy sm:text-4xl">
               Watch {CONTACT.instagramHandle}
             </h2>
             <p className="mt-2 text-sm text-slate-600 sm:text-base">
@@ -369,7 +397,9 @@ export default function Home() {
             Open Instagram
           </a>
         </div>
-        <ReelsSection />
+        <Reveal>
+          <ReelsSection />
+        </Reveal>
       </section>
 
       {/* Customers */}
@@ -380,7 +410,7 @@ export default function Home() {
               <p className="text-xs font-bold uppercase tracking-wide text-accent">
                 Our Esteemed Customers
               </p>
-              <h2 className="mt-1 text-2xl font-extrabold text-navy sm:text-3xl">
+              <h2 className="mt-1 text-3xl font-extrabold text-navy sm:text-4xl">
                 Long-term industrial buyers, by industry
               </h2>
             </div>
@@ -393,21 +423,21 @@ export default function Home() {
             </Link>
           </div>
           <CustomerDisclaimer />
-          <div className="mt-5">
+          <Reveal className="mt-5">
             <CustomerWall perGroup={3} />
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Catalogue CTA */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="overflow-hidden rounded-2xl bg-navy text-white">
+        <Reveal className="overflow-hidden rounded-2xl bg-navy text-white">
           <div className="grid lg:grid-cols-12 lg:items-center">
             <div className="p-6 sm:p-8 lg:col-span-7 lg:p-10">
               <p className="text-xs font-bold uppercase tracking-wide text-blue-300">
                 PDF Catalogue
               </p>
-              <h2 className="mt-1 text-2xl font-extrabold sm:text-3xl">
+              <h2 className="mt-1 text-3xl font-extrabold sm:text-4xl">
                 Download the complete catalogue
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
@@ -454,7 +484,7 @@ export default function Home() {
               />
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Contact CTA */}
@@ -462,7 +492,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
-              <h2 className="text-2xl font-extrabold text-navy sm:text-3xl">
+              <h2 className="text-3xl font-extrabold text-navy sm:text-4xl">
                 Send us your size, photo or drawing
               </h2>
               <p className="mt-2 text-sm text-slate-600 sm:text-base">
@@ -476,7 +506,9 @@ export default function Home() {
                 >
                   <Phone className="mt-0.5 h-5 w-5 text-accent" />
                   <span>
-                    <span className="block text-sm font-bold text-navy">{CONTACT.phoneDisplay}</span>
+                    <span className="block text-sm font-bold text-navy">
+                      {CONTACT.phoneDisplay}
+                    </span>
                     <span className="block text-xs text-slate-500">Call · {CONTACT.hours}</span>
                   </span>
                 </a>
@@ -498,8 +530,12 @@ export default function Home() {
                 >
                   <Mail className="mt-0.5 h-5 w-5 text-accent" />
                   <span className="min-w-0">
-                    <span className="block truncate text-sm font-bold text-navy">{CONTACT.email}</span>
-                    <span className="block text-xs text-slate-500">Email drawings or size lists</span>
+                    <span className="block truncate text-sm font-bold text-navy">
+                      {CONTACT.email}
+                    </span>
+                    <span className="block text-xs text-slate-500">
+                      Email drawings or size lists
+                    </span>
                   </span>
                 </a>
                 <a
@@ -511,7 +547,9 @@ export default function Home() {
                   <MapPin className="mt-0.5 h-5 w-5 text-accent" />
                   <span>
                     <span className="block text-sm font-bold text-navy">Visit our office</span>
-                    <span className="block text-xs text-slate-500">Dudheshwar, Ahmedabad 380004</span>
+                    <span className="block text-xs text-slate-500">
+                      Dudheshwar, Ahmedabad 380004
+                    </span>
                   </span>
                 </a>
               </div>
@@ -535,6 +573,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-    </>
+      {show3d && <PartsBackground slot={slot} onFail={fallBackToPhoto} />}
+    </div>
   );
 }

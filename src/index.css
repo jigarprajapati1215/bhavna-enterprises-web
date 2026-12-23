@@ -3,6 +3,7 @@
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Barlow Condensed", "Inter", ui-sans-serif, sans-serif;
   --color-navy: #0F172A;
   --color-iblue: #1E3A8A;
   --color-accent: #2563EB;
@@ -24,6 +25,20 @@
   }
 }
 
+@layer base {
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    letter-spacing: 0.002em;
+  }
+}
+
+/* Dark steel hero with a studio light behind the 3D assembly */
+.hero-steel {
+  background-image: radial-gradient(60% 75% at 78% 36%, #33425a 0%, rgba(51, 66, 90, 0) 70%),
+    linear-gradient(160deg, #0b111c 0%, #0f172a 55%, #0a0f19 100%);
+}
+
 /* Subtle technical grid backgrounds */
 .bg-blueprint {
   background-image: linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
@@ -38,105 +53,110 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Animated cut-away keyframes
+   Motion
 --------------------------------------------------------------------------- */
-@keyframes oringSqueeze {
-  0%, 10% { transform: scale(1, 1); }
-  28%, 72% { transform: scale(1.1, 0.895); }
-  90%, 100% { transform: scale(1, 1); }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
 }
 
-@keyframes glowPulse {
-  0%, 10% { opacity: 0; }
-  28%, 72% { opacity: 0.95; }
-  90%, 100% { opacity: 0; }
+@keyframes fade {
+  from { opacity: 0; }
 }
 
-@keyframes flowRight {
-  0% { transform: translateX(0); opacity: 0; }
-  15% { opacity: 1; }
-  75% { opacity: 1; }
-  100% { transform: translateX(64px); opacity: 0; }
+@keyframes marquee {
+  to { transform: translateX(-50%); }
 }
 
-@keyframes oilBlock {
-  0% { transform: translateX(0); opacity: 0; }
-  12% { opacity: 1; }
-  55% { transform: translateX(104px); opacity: 1; }
-  72% { transform: translateX(88px); opacity: 0.9; }
-  100% { transform: translateX(76px); opacity: 0; }
+.anim-rise { animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.anim-fade { animation: fade 0.35s ease-out backwards; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes dustBlock {
-  0% { transform: translateX(0); opacity: 0; }
-  12% { opacity: 1; }
-  55% { transform: translateX(-76px); opacity: 1; }
-  72% { transform: translateX(-62px); opacity: 0.9; }
-  100% { transform: translateX(-52px); opacity: 0; }
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
 }
 
-@keyframes dashMove {
-  to { stroke-dashoffset: -48; }
+/* The 3D layer paints over the section backgrounds; section content is lifted above it. */
+.parts-backdrop { position: relative; }
+
+.parts-backdrop > section.max-w-7xl,
+.parts-backdrop > section > .max-w-7xl {
+  position: relative;
+  z-index: 10;
 }
 
-@keyframes lipTop {
-  0%, 15%, 100% { transform: rotate(0deg); }
-  40%, 75% { transform: rotate(-2.2deg); }
+/* Drawing-style callouts on the hero assembly. Positioned by partsScene.ts. */
+.part-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  white-space: nowrap;
+  font: 600 13px/1 var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+  display: flex;
+  justify-content: center;
 }
 
-@keyframes lipBottom {
-  0%, 15%, 100% { transform: rotate(0deg); }
-  40%, 75% { transform: rotate(2.2deg); }
+.part-label::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 30px;
+  background: rgba(203, 213, 225, 0.55);
 }
 
-@keyframes rodRecip {
-  0% { transform: translateX(-44px); }
-  55% { transform: translateX(44px); }
-  100% { transform: translateX(-44px); }
+.part-label-up { padding-top: 0; margin-top: -48px; }
+.part-label-up::before { top: 18px; }
+.part-label-down { margin-top: 36px; }
+.part-label-down::before { bottom: 18px; }
+
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
 }
 
-@keyframes dirtFade {
-  0%, 55% { opacity: 1; }
-  60%, 90% { opacity: 0; }
-  100% { opacity: 1; }
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 55s linear infinite;
 }
 
-@keyframes dirtDrop {
-  0%, 8% { opacity: 0; transform: translate(0, 0); }
-  14% { opacity: 1; }
-  32% { opacity: 0; transform: translate(-10px, 22px); }
-  100% { opacity: 0; transform: translate(-10px, 22px); }
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
 }
 
-@keyframes wiperLip {
-  0%, 100% { transform: rotate(0deg); }
-  25%, 55% { transform: rotate(-4deg); }
-  70% { transform: rotate(0deg); }
+/* Trailing padding equals the gap, so half the track is exactly one loop. */
+.marquee-list {
+  display: flex;
+  gap: 1rem;
+  padding: 0.5rem 1rem 0.5rem 0;
 }
 
-.anim-oring { animation: oringSqueeze 5s ease-in-out infinite; }
-.anim-glow { animation: glowPulse 5s ease-in-out infinite; }
-@keyframes flowRightShort {
-  0% { transform: translateX(0); opacity: 0; }
-  15% { opacity: 1; }
-  75% { opacity: 1; }
-  100% { transform: translateX(34px); opacity: 0; }
-}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 
-.anim-flow { animation: flowRight 2.6s linear infinite; }
-.anim-flow-short { animation: flowRightShort 2.6s linear infinite; }
-.anim-oil { animation: oilBlock 3.2s ease-in-out infinite; }
-.anim-dust { animation: dustBlock 3s ease-in-out infinite; }
-.anim-dash { animation: dashMove 1.4s linear infinite; }
-.anim-lip-top { animation: lipTop 4s ease-in-out infinite; }
-.anim-lip-bottom { animation: lipBottom 4s ease-in-out infinite; }
-.anim-rod { animation: rodRecip 4s ease-in-out infinite; }
-.anim-dirt { animation: dirtFade 4s linear infinite; }
-.anim-dirt-drop { animation: dirtDrop 2.1s ease-in infinite; }
-.anim-wiper-lip { animation: wiperLip 4s ease-in-out infinite; }
+  .anim-rise,
+  .anim-fade,
+  .marquee-track { animation: none; }
 
-.anim-paused * {
-  animation-play-state: paused !important;
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .marquee { overflow-x: auto; mask-image: none; }
+  .marquee-list[aria-hidden] { display: none; }
 }
 
 /* ---------------------------------------------------------------------------
@@ -160,6 +180,11 @@
 
   .no-print {
     display: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   .print-sheet {

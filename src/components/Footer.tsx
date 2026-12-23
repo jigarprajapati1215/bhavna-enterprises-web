@@ -13,7 +13,7 @@ export default function Footer() {
           {/* Company */}
           <div className="lg:col-span-4">
             <div className="flex items-center gap-3">
-              <Logo size={56} />
+              <Logo size={72} className="shrink-0 ring-1 ring-white/15" />
               <div>
                 <p className="text-lg font-extrabold text-white">Bhavna Group</p>
                 <p className="text-xs text-slate-400">

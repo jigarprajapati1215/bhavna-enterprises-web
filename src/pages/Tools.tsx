@@ -1,9 +1,8 @@
 import { useSearchParams } from 'react-router-dom';
-import { FlaskConical, Layers, Ruler, Search } from 'lucide-react';
+import { FlaskConical, Layers, Search } from 'lucide-react';
 import SizeFinder from '../components/SizeFinder';
 import MaterialSelector from '../components/MaterialSelector';
 import Cutaways from '../components/Cutaways';
-import MeasureGuides from '../components/MeasureGuides';
 
 const TABS = [
   {
@@ -25,14 +24,7 @@ const TABS = [
     label: 'Animated Cut-Aways',
     icon: Layers,
     title: 'Animated Cut-Aways',
-    desc: 'Four animated cross-sections: O-ring, oil seal, U seal and wiper — how each one seals.',
-  },
-  {
-    key: 'measure',
-    label: 'Measure Guides',
-    icon: Ruler,
-    title: 'Measure Guides',
-    desc: 'Illustrated step-by-step guides for O-ring, oil seal, U seal, flat ring and hose.',
+    desc: 'Five 3D animations: O-ring, oil seal, U seal, wiper and star coupling — how each one works.',
   },
 ] as const;
 
@@ -90,7 +82,6 @@ export default function Tools() {
         {tab === 'finder' && <SizeFinder variant="page" initialQuery={q} />}
         {tab === 'material' && <MaterialSelector />}
         {tab === 'cutaways' && <Cutaways />}
-        {tab === 'measure' && <MeasureGuides />}
       </section>
     </>
   );

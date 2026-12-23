@@ -28,7 +28,6 @@ export const TOOL_LINKS = [
   { to: '/tools?tab=finder', label: 'Size Finder' },
   { to: '/tools?tab=material', label: 'Material Selector' },
   { to: '/tools?tab=cutaways', label: 'Animated Cut-Aways' },
-  { to: '/tools?tab=measure', label: 'Measure Guides' },
 ];
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
@@ -78,7 +77,7 @@ export default function Navbar() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex h-16 items-center justify-between gap-3">
           <Link to="/" className="flex items-center gap-2.5 shrink-0">
-            <Logo size={42} className="shrink-0" />
+            <Logo size={54} className="shrink-0" />
             <div className="leading-tight">
               <span className="block text-base sm:text-lg font-extrabold tracking-tight text-navy">
                 Bhavna Group
