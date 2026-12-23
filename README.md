@@ -14,15 +14,14 @@ Built with Vite + React + TypeScript + Tailwind CSS.
    pre-filled WhatsApp link and a pre-filled mailto link. The buyer attaches the photo manually.
 3. **Material Selector** — fluid + temperature range → NBR, EPDM, Viton, Silicone or PU with a
    one-line technical reason.
-4. **Measure Guides** — illustrated SVG step-by-step guides for O-ring, oil seal, U seal, flat ring
-   and hose.
-5. **WhatsApp quote** on every product card, size row and Size Finder result.
-6. **Animated Cut-Aways** — CSS/SVG animations for O-ring, oil seal, U seal and wiper.
-7. **Industry views** — Earthmoving, Pumps & Water, Dairy & Food, Pharma, Sugar, Steel, Automobile.
-8. **PDF Catalogue** — `/catalogue` print view (window.print + `@media print`) listing all 21
+4. **WhatsApp quote** on every product card, size row and Size Finder result.
+5. **Animated Cut-Aways** — looping 3D clips for O-ring, oil seal, U seal, wiper and star
+   coupling (`src/data/cutaways.ts`, `public/videos`).
+6. **Industry views** — Earthmoving, Pumps & Water, Dairy & Food, Pharma, Sugar, Steel, Automobile.
+7. **PDF Catalogue** — `/catalogue` print view (window.print + `@media print`) listing all 21
    categories with sizes and materials, no prices.
-9. **Instagram Reels** — vertical promo cards linking to @bhavnagrp.
-10. **Our Esteemed Customers** — industry-grouped wall on Home and a dedicated Customers page.
+8. **Instagram Reels** — vertical promo cards linking to @bhavnagrp.
+9. **Our Esteemed Customers** — industry-grouped wall on Home and a dedicated Customers page.
 
 ## Important
 

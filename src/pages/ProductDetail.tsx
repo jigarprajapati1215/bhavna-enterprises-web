@@ -453,19 +453,6 @@ export default function ProductDetail() {
                 })}
               </div>
             </div>
-
-            <div className="rounded-2xl border border-slate-200 p-4 sm:p-5">
-              <h2 className="text-base font-extrabold text-navy">Measure it right</h2>
-              <p className="mt-1 text-sm text-slate-600">
-                See the illustrated guides for O-rings, oil seals, U seals, flat rings and hoses.
-              </p>
-              <Link
-                to="/tools?tab=measure"
-                className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
-              >
-                Open Measure Guides →
-              </Link>
-            </div>
           </aside>
         </div>
 

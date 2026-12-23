@@ -4,6 +4,7 @@ import { CheckCircle2 } from 'lucide-react';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import StickyContactBar from './StickyContactBar';
+import BackToTop from './BackToTop';
 import { useEnquiry } from '../lib/enquiry';
 
 function ScrollToTop() {
@@ -40,15 +41,19 @@ function EnquiryToast() {
 }
 
 export default function Layout() {
+  const { pathname } = useLocation();
   return (
     <div className="min-h-screen flex flex-col bg-white text-navy">
       <ScrollToTop />
       <Navbar />
       <main className="flex-1">
-        <Outlet />
+        <div key={pathname} className="anim-fade">
+          <Outlet />
+        </div>
       </main>
       <Footer />
       <StickyContactBar />
+      <BackToTop />
       <EnquiryToast />
     </div>
   );

@@ -2,6 +2,7 @@ import { useSearchParams } from 'react-router-dom';
 import { Search, X } from 'lucide-react';
 import SizeFinder from '../components/SizeFinder';
 import ProductCard from '../components/ProductCard';
+import Reveal from '../components/Reveal';
 import { CATEGORIES } from '../data/categories';
 import { INDUSTRIES } from '../data/industries';
 
@@ -134,8 +135,10 @@ export default function Products() {
         {/* Grid */}
         {filtered.length > 0 ? (
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {filtered.map((c) => (
-              <ProductCard key={c.slug} category={c} />
+            {filtered.map((c, i) => (
+              <Reveal key={c.slug} delay={(i % 4) * 70} className="grid">
+                <ProductCard category={c} />
+              </Reveal>
             ))}
           </div>
         ) : (
