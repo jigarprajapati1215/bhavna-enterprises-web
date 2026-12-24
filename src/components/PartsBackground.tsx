@@ -17,11 +17,13 @@ export default function PartsBackground({ slot, onFail }: PartsBackgroundProps) 
   useEffect(() => {
     let cancelled = false;
     let unmount: (() => void) | undefined;
+    const show = () => {
+      if (host.current) host.current.style.opacity = '1';
+    };
     import('../three/partsScene')
       .then(({ mountPartsScene }) => {
         if (cancelled || !host.current || !slot.current) return;
-        unmount = mountPartsScene(host.current, slot.current, onFail);
-        host.current.style.opacity = '1';
+        unmount = mountPartsScene(host.current, slot.current, show, onFail);
       })
       .catch(() => {
         if (!cancelled) onFail();

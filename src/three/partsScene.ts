@@ -41,7 +41,7 @@ function studio() {
 
 /**
  * Draws the exploded shaft assembly in the hero, over `slot`. It follows the scroll position.
- * Returns a clean-up function.
+ * Calls `onReady` when it starts drawing. Returns a clean-up function.
  *
  * On a slow device it first drops to a lower resolution, then calls `onTooSlow`, so the decoration
  * never holds up the page itself.
@@ -49,6 +49,7 @@ function studio() {
 export function mountPartsScene(
   host: HTMLElement,
   slot: HTMLElement,
+  onReady: () => void,
   onTooSlow: () => void,
 ): () => void {
   const renderer = new WebGLRenderer({
@@ -133,10 +134,13 @@ export function mountPartsScene(
     heroHeight = slot.closest('section')?.offsetHeight ?? height;
     stage.wide = width >= 1024;
     // On desktop the assembly runs out into the margin to the right of the column.
-    const right = stage.wide ? Math.min(width - 16, rect.right + 150) : rect.right;
+    const right = stage.wide ? Math.min(width - 48, rect.right + 150) : rect.right;
     stage.x = (rect.left + right) / 2 - width / 2;
     stage.y = rect.top - top + rect.height / 2;
-    stage.unit = Math.min((right - rect.left) / 5, rect.height / 2.75);
+    stage.unit = Math.min((right - rect.left) / 5.4, rect.height / 2.75);
+
+    // The near end of the shaft reaches further out than the far end.
+    stage.x -= stage.unit * 0.15;
 
     const s = stage.unit * 3.2;
     Object.assign(key.shadow.camera, {
@@ -167,22 +171,30 @@ export function mountPartsScene(
 
   const point = new Vector3();
   let blank = false;
-  let frames = 0;
-  let frameTime = 0;
+  // A first visit has a few long pauses while the browser loads and prepares everything. Judging the
+  // typical frame over a few seconds, after a warm-up, keeps those from looking like a slow device.
+  let warmUp = 3000;
+  let frameTimes: number[] = [];
+  let measured = 0;
   const isTooSlow = (ms: number) => {
-    // The first frames include compiling the shaders.
-    if (++frames <= 3) return false;
-    frameTime = frames === 4 ? ms : frameTime * 0.85 + ms * 0.15;
-    if (frames >= 6 && frameTime > 150) return true;
-    if (frames < 25 || frameTime < 45) return false;
+    if (warmUp > 0) {
+      warmUp -= ms;
+      return false;
+    }
+    frameTimes.push(ms);
+    measured += ms;
+    if (measured < 3000 || frameTimes.length < 8) return false;
+    const typical = frameTimes.sort((a, b) => a - b)[frameTimes.length >> 1];
+    frameTimes = [];
+    measured = 0;
+    if (typical < 45) return false;
     if (renderer.getPixelRatio() <= 1) return true;
     renderer.setPixelRatio(1);
     renderer.shadowMap.autoUpdate = false;
-    frames = 0;
     return false;
   };
 
-  renderer.setAnimationLoop(() => {
+  const draw = () => {
     const now = performance.now();
     if (isTooSlow(now - last)) {
       onTooSlow();
@@ -234,25 +246,39 @@ export function mountPartsScene(
     const empty = !assembly.visible;
     if (!(empty && blank)) renderer.render(scene, camera);
     blank = empty;
-  });
+  };
 
   const observer = new ResizeObserver(resize);
   observer.observe(host);
   observer.observe(slot);
   resize();
 
+  // Preparing the materials in the background first keeps the page from freezing on a first visit.
+  let stopped = false;
+  const start = () => {
+    if (stopped) return;
+    last = performance.now();
+    renderer.setAnimationLoop(draw);
+    onReady();
+  };
+  const prepared = renderer.compileAsync(scene, camera).then(start, start);
+
   return () => {
+    stopped = true;
     observer.disconnect();
     window.removeEventListener('pointermove', onPointer);
     document.removeEventListener('visibilitychange', onVisibility);
     renderer.setAnimationLoop(null);
-    scene.traverse((o) => {
-      if (o instanceof Mesh) o.geometry.dispose();
-    });
-    parts.dispose();
-    environment.dispose();
-    renderer.dispose();
-    renderer.forceContextLoss();
     host.replaceChildren();
+    // Preparing the materials cannot be interrupted, so free the memory once it is done.
+    prepared.then(() => {
+      scene.traverse((o) => {
+        if (o instanceof Mesh) o.geometry.dispose();
+      });
+      parts.dispose();
+      environment.dispose();
+      renderer.dispose();
+      renderer.forceContextLoss();
+    });
   };
 }
