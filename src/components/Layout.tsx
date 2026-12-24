@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation } from 'react-router-dom';
 import { CheckCircle2 } from 'lucide-react';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import VoiceAssistant from './VoiceAssistant';
 import StickyContactBar from './StickyContactBar';
 import BackToTop from './BackToTop';
 import { useEnquiry } from '../lib/enquiry';
@@ -55,6 +56,7 @@ export default function Layout() {
       <StickyContactBar />
       <BackToTop />
       <EnquiryToast />
+      <VoiceAssistant />
     </div>
   );
 }
