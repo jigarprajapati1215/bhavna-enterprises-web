@@ -142,7 +142,44 @@
   padding: 0.5rem 1rem 0.5rem 0;
 }
 
+/* Christmas snowfall (components/Christmas.tsx). The blue glow keeps flakes visible on white. */
+@keyframes snow {
+  25% { transform: translate3d(var(--sway), 26vh, 0); }
+  50% { transform: translate3d(0, 52vh, 0); }
+  75% { transform: translate3d(var(--sway), 78vh, 0); }
+  to { transform: translate3d(0, 104vh, 0); }
+}
+
+.snowflake {
+  position: absolute;
+  top: -2vh;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 4px rgba(96, 140, 200, 0.75);
+  animation: snow linear infinite;
+}
+
+/* Galloping deer in components/SantaRide.tsx */
+@keyframes gallop {
+  from { transform: rotate(-24deg); }
+  to { transform: rotate(24deg); }
+}
+
+.deer-leg {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: gallop 0.22s ease-in-out infinite alternate;
+}
+
+.deer-leg-b { animation-delay: -0.22s; }
+
+@media (max-width: 639px) {
+  .snowflake:nth-child(2n) { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .snowflake { display: none; }
+
   html { scroll-behavior: auto; }
 
   .anim-rise,

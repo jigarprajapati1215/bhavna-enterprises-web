@@ -5,6 +5,7 @@ import Navbar from './Navbar';
 import Footer from './Footer';
 import StickyContactBar from './StickyContactBar';
 import BackToTop from './BackToTop';
+import { Snowfall } from './Christmas';
 import { useEnquiry } from '../lib/enquiry';
 
 function ScrollToTop() {
@@ -52,6 +53,7 @@ export default function Layout() {
         </div>
       </main>
       <Footer />
+      <Snowfall />
       <StickyContactBar />
       <BackToTop />
       <EnquiryToast />

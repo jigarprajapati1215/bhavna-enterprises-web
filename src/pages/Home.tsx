@@ -15,6 +15,7 @@ import {
   Phone,
   Search,
   ShieldCheck,
+  Snowflake,
   Truck,
   Wrench,
 } from 'lucide-react';
@@ -23,6 +24,7 @@ import HomeProductCard from '../components/HomeProductCard';
 import CategoryMarquee from '../components/CategoryMarquee';
 import PartsBackground from '../components/PartsBackground';
 import Reveal from '../components/Reveal';
+import SantaRide from '../components/SantaRide';
 import MaterialSelector from '../components/MaterialSelector';
 import Cutaways from '../components/Cutaways';
 import IndustryTabs from '../components/IndustryTabs';
@@ -31,6 +33,7 @@ import CustomerWall, { CustomerDisclaimer } from '../components/CustomerWall';
 import { CATEGORIES } from '../data/categories';
 import { CONTACT, waLink } from '../data/contact';
 import { prefersReducedMotion } from '../lib/motion';
+import { CHRISTMAS } from '../lib/season';
 
 const TRUST = [
   { icon: ShieldCheck, title: 'Since 1970', text: 'Over five decades in industrial rubber' },
@@ -88,12 +91,25 @@ export default function Home() {
       {/* Hero */}
       <section className="hero-steel relative overflow-hidden bg-navy text-white">
         <div className="absolute inset-0 bg-blueprint" />
-        <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-14">
+        <SantaRide />
+        <div
+          className={`relative mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8 lg:pt-14 ${
+            CHRISTMAS ? 'pb-14 sm:pb-18' : 'pb-8 lg:pb-14'
+          }`}
+        >
           <div className="grid gap-6 lg:grid-cols-12 lg:gap-y-10">
             <div className="anim-rise lg:col-span-7">
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-blue-200 ring-1 ring-white/15">
-                Since {CONTACT.est} · {CONTACT.city}
-              </span>
+              <div className="flex flex-wrap gap-2">
+                <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-blue-200 ring-1 ring-white/15">
+                  Since {CONTACT.est} · {CONTACT.city}
+                </span>
+                {CHRISTMAS && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-red-600/90 px-3 py-1 text-xs font-semibold text-white">
+                    <Snowflake className="h-3.5 w-3.5" />
+                    Merry Christmas
+                  </span>
+                )}
+              </div>
               <h1 className="mt-4 text-balance text-4xl font-extrabold leading-[1.05] sm:text-5xl lg:text-6xl">
                 Industrial rubber seals and moulded parts,{' '}
                 <span className="text-blue-400">made to your size.</span>

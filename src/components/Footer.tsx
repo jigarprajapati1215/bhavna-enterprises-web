@@ -1,13 +1,15 @@
 import { Link } from 'react-router-dom';
 import { Download, Instagram, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import Logo from './Logo';
+import { SnowEdge } from './Christmas';
 import { CONTACT, waLink } from '../data/contact';
 import { CATEGORIES } from '../data/categories';
 import { TOOL_LINKS } from './Navbar';
 
 export default function Footer() {
   return (
-    <footer className="no-print bg-navy text-slate-300 pb-24 md:pb-10">
+    <footer className="no-print relative bg-navy text-slate-300 pb-24 md:pb-10">
+      <SnowEdge side="top" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 pt-12">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Company */}

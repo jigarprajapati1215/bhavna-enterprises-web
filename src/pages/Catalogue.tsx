@@ -59,7 +59,7 @@ export default function Catalogue() {
         <header className="print-avoid border-b-2 border-navy pb-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between print:flex-col print:items-start">
             <div className="flex items-center gap-4">
-              <Logo size={72} />
+              <Logo size={72} plain />
               <div>
                 <h1 className="text-2xl font-extrabold text-navy">{CONTACT.legal}</h1>
                 <p className="text-sm font-semibold text-iblue">
@@ -171,7 +171,7 @@ export default function Catalogue() {
         <footer className="print-avoid mt-8 border-t-2 border-navy pt-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between print:flex-col print:items-start">
             <div className="flex items-center gap-3">
-              <Logo size={44} />
+              <Logo size={44} plain />
               <div className="text-xs">
                 <p className="font-bold text-navy">{CONTACT.legal}</p>
                 <p className="text-slate-600">{CONTACT.address}</p>
