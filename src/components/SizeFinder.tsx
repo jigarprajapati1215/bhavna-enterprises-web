@@ -68,7 +68,7 @@ export function MatchRow({ match }: { match: SizeMatch }) {
             href={waLink(message)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#128C7E] px-3 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#0f7a6e]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#128C7E] px-3 py-2 pointer-coarse:py-3 text-xs sm:text-sm font-semibold text-white hover:bg-[#0f7a6e]"
           >
             <MessageCircle className="h-4 w-4" />
             WhatsApp quote
@@ -84,14 +84,14 @@ export function MatchRow({ match }: { match: SizeMatch }) {
                 qty: 10,
               })
             }
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-2.5 py-2 text-xs sm:text-sm font-semibold text-navy hover:border-accent hover:text-accent"
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-2.5 py-2 pointer-coarse:py-3 text-xs sm:text-sm font-semibold text-navy hover:border-accent hover:text-accent"
           >
             <Plus className="h-4 w-4" />
             Add to enquiry
           </button>
           <Link
             to={`/products/${category.slug}?size=${encodeURIComponent(item.label)}`}
-            className="inline-flex items-center gap-1 rounded-lg px-2 py-2 text-xs sm:text-sm font-semibold text-accent hover:underline"
+            className="inline-flex items-center gap-1 rounded-lg px-2 py-2 pointer-coarse:py-3 text-xs sm:text-sm font-semibold text-accent hover:underline"
           >
             Details
             <ArrowRight className="h-3.5 w-3.5" />
@@ -172,14 +172,14 @@ export default function SizeFinder({ variant = 'page', initialQuery = '' }: Size
             onChange={(e) => setQ(e.target.value)}
             placeholder="e.g. 35 x 52 x 7   or   ID 45 CS 3.5"
             autoComplete="off"
-            className="w-full rounded-xl border border-slate-300 py-3.5 pl-11 pr-10 text-base sm:text-lg font-medium text-navy placeholder:font-normal placeholder:text-slate-400 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+            className="w-full rounded-xl border border-slate-300 py-3.5 pl-11 pr-10 text-base sm:text-lg font-medium text-navy placeholder:text-sm placeholder:font-normal placeholder:text-slate-400 sm:placeholder:text-lg focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
           />
           {hasQuery && (
             <button
               type="button"
               onClick={() => setQ('')}
               aria-label="Clear size"
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+              className="absolute right-1 top-1/2 -translate-y-1/2 p-2.5 text-slate-400 hover:text-slate-600"
             >
               <X className="h-5 w-5" />
             </button>
@@ -201,7 +201,7 @@ export default function SizeFinder({ variant = 'page', initialQuery = '' }: Size
             key={chip}
             type="button"
             onClick={() => setQ(chip)}
-            className={`rounded-full px-2.5 py-1 text-xs font-semibold ring-1 transition ${
+            className={`rounded-full px-2.5 py-1 pointer-coarse:px-3 pointer-coarse:py-2.5 text-xs font-semibold ring-1 transition ${
               q.trim().toLowerCase() === chip.toLowerCase()
                 ? 'bg-accent text-white ring-accent'
                 : 'bg-slate-50 text-slate-700 ring-slate-200 hover:bg-blue-50 hover:text-accent'

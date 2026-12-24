@@ -323,7 +323,7 @@ export default function ProductDetail() {
                               const origIdx = category.sizes.indexOf(s);
                               if (origIdx >= 0) setSelectedSizeIdx(origIdx);
                             }}
-                            className="text-xs font-semibold text-accent hover:underline"
+                            className="text-xs font-semibold text-accent hover:underline pointer-coarse:-mr-3 pointer-coarse:px-3 pointer-coarse:py-2.5"
                           >
                             Select
                           </button>
@@ -371,20 +371,27 @@ export default function ProductDetail() {
             <section>
               <h2 className="text-lg font-extrabold text-navy sm:text-xl">Materials</h2>
               <div className="mt-3 overflow-x-auto rounded-2xl border border-slate-200">
-                <table className="w-full min-w-[520px] text-left text-sm">
+                <table className="w-full text-left text-sm">
                   <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
                     <tr>
                       <th className="px-4 py-3">Material</th>
                       <th className="px-4 py-3">Temperature</th>
-                      <th className="px-4 py-3">Typical use</th>
+                      <th className="hidden px-4 py-3 sm:table-cell">Typical use</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     {category.materials.map((m) => (
                       <tr key={m.name} className="hover:bg-slate-50">
-                        <td className="px-4 py-3 font-bold text-navy">{m.name}</td>
-                        <td className="px-4 py-3 text-slate-600">{m.range}</td>
-                        <td className="px-4 py-3 text-slate-600">{m.use}</td>
+                        <td className="px-4 py-3 font-bold text-navy">
+                          {m.name}
+                          <span className="mt-0.5 block text-xs font-normal text-slate-600 sm:hidden">
+                            {m.use}
+                          </span>
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-600 sm:text-sm">
+                          {m.range}
+                        </td>
+                        <td className="hidden px-4 py-3 text-slate-600 sm:table-cell">{m.use}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -445,7 +452,7 @@ export default function ProductDetail() {
                     <Link
                       key={key}
                       to={`/industries?industry=${key}`}
-                      className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-navy hover:bg-blue-50 hover:text-accent"
+                      className="rounded-full bg-slate-100 px-2.5 py-1 pointer-coarse:px-3 pointer-coarse:py-2.5 text-xs font-semibold text-navy hover:bg-blue-50 hover:text-accent"
                     >
                       {ind.name}
                     </Link>

@@ -119,6 +119,36 @@
 .part-label-down { margin-top: 36px; }
 .part-label-down::before { bottom: 18px; }
 
+/* Phones: a grid with this class becomes one row that swipes sideways, saving a lot of height. */
+@media (max-width: 639px) {
+  .swipe-row {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(72%, 17rem);
+    margin-inline: -1rem;
+    padding: 0 1rem 0.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 1rem;
+    scrollbar-width: none;
+  }
+
+  .swipe-row > * { scroll-snap-align: start; }
+}
+
+@media (pointer: coarse) {
+  /* iPhones zoom the page in when a focused field has text smaller than 16px. */
+  input.text-sm,
+  select.text-sm,
+  textarea.text-sm { font-size: 16px; }
+
+  input[type="range"] { height: 2.25rem; }
+}
+
+/* Very large monitors: scale the whole layout up instead of leaving it small in the middle. */
+@media (min-width: 2200px) { html { font-size: 19px; } }
+@media (min-width: 3200px) { html { font-size: 26px; } }
+
 .marquee {
   overflow: hidden;
   mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);

@@ -5,7 +5,7 @@ import { CONTACT } from '../data/contact';
 export default function ReelsSection() {
   return (
     <div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      <div className="swipe-row grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {REELS.map((reel) => (
           <a
             key={reel.id}

@@ -52,7 +52,7 @@ export default function Tools() {
           <h1 className="mt-1 text-2xl font-extrabold sm:text-4xl">{current.title}</h1>
           <p className="mt-2 max-w-2xl text-sm text-slate-300 sm:text-base">{current.desc}</p>
 
-          <div className="mt-6 flex gap-1.5 overflow-x-auto pb-1" role="tablist" aria-label="Tools">
+          <div className="mt-6 flex flex-wrap gap-1.5" role="tablist" aria-label="Tools">
             {TABS.map((t) => {
               const Icon = t.icon;
               const active = t.key === tab;

@@ -8,7 +8,7 @@ export function CustomerBadge({ name, city, since }: Customer) {
         {initials(name)}
       </div>
       <div className="min-w-0">
-        <p className="truncate text-sm font-bold text-navy">{name}</p>
+        <p className="text-sm font-bold leading-snug text-navy">{name}</p>
         <p className="text-xs text-slate-500">
           {city} · Since {since}
         </p>
@@ -54,9 +54,11 @@ export default function CustomerWall({ perGroup, groupKeys }: CustomerWallProps)
             </div>
             <p className="mt-0.5 text-sm text-slate-600">{group.note}</p>
             <div
-              className={`mt-3 grid gap-2.5 sm:grid-cols-2 ${
-                perGroup ? 'lg:grid-cols-3' : 'lg:grid-cols-4'
-              }`}
+              className={
+                perGroup
+                  ? 'swipe-row mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3'
+                  : 'mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3'
+              }
             >
               {list.map((c) => (
                 <CustomerBadge key={c.name} {...c} />

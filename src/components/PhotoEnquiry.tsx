@@ -160,14 +160,14 @@ export default function PhotoEnquiry() {
                     <button
                       type="button"
                       onClick={() => galleryRef.current?.click()}
-                      className="rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-semibold text-navy hover:border-accent"
+                      className="rounded-lg border border-slate-300 px-2.5 py-1 pointer-coarse:py-2.5 text-xs font-semibold text-navy hover:border-accent"
                     >
                       Replace
                     </button>
                     <button
                       type="button"
                       onClick={clearFile}
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-semibold text-red-600 hover:border-red-300"
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-2.5 py-1 pointer-coarse:py-2.5 text-xs font-semibold text-red-600 hover:border-red-300"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                       Remove

@@ -73,7 +73,7 @@ export default function Contact() {
 
       <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
         {/* Direct contact */}
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <a
             href={CONTACT.tel}
             className="flex items-start gap-3 rounded-2xl border border-slate-200 p-4 hover:border-accent"
@@ -117,7 +117,7 @@ export default function Contact() {
               <span className="block text-xs font-bold uppercase tracking-wide text-slate-400">
                 Email
               </span>
-              <span className="block truncate text-sm font-bold text-navy">{CONTACT.email}</span>
+              <span className="block break-words text-sm font-bold text-navy">{CONTACT.email}</span>
               <span className="block text-xs text-slate-500">Drawings, size lists, RFQs</span>
             </span>
           </a>
@@ -165,13 +165,13 @@ export default function Contact() {
                   <div className="mt-3 flex flex-wrap gap-2">
                     <Link
                       to="/products"
-                      className="rounded-lg bg-navy px-3 py-2 text-xs font-bold text-white hover:bg-iblue"
+                      className="rounded-lg bg-navy px-3 py-2 pointer-coarse:py-3 text-xs font-bold text-white hover:bg-iblue"
                     >
                       Browse products
                     </Link>
                     <Link
                       to="/tools?tab=finder"
-                      className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-navy hover:border-accent hover:text-accent"
+                      className="rounded-lg border border-slate-300 bg-white px-3 py-2 pointer-coarse:py-3 text-xs font-bold text-navy hover:border-accent hover:text-accent"
                     >
                       Open Size Finder
                     </Link>

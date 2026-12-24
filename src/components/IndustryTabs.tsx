@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, MessageCircle } from 'lucide-react';
 import { INDUSTRIES, type IndustryKey } from '../data/industries';
@@ -8,9 +8,20 @@ export default function IndustryTabs({ initial }: { initial?: IndustryKey }) {
   const [active, setActive] = useState<IndustryKey>(initial ?? 'earthmoving');
   const ind = INDUSTRIES.find((i) => i.key === active) ?? INDUSTRIES[0];
 
+  const tabs = useRef<HTMLDivElement>(null);
+
+  // On narrow screens the row scrolls sideways; bring the chosen tab to the middle.
+  useEffect(() => {
+    const row = tabs.current;
+    const tab = row?.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (!row || !tab) return;
+    row.scrollLeft = tab.offsetLeft - row.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2;
+  }, [active]);
+
   return (
     <div>
       <div
+        ref={tabs}
         className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-2"
         role="tablist"
         aria-label="Industries"
