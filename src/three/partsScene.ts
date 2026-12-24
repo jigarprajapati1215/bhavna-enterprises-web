@@ -43,29 +43,39 @@ function studio() {
  * Draws the exploded shaft assembly in the hero, over `slot`. It follows the scroll position.
  * Calls `onReady` when it starts drawing. Returns a clean-up function.
  *
- * On a slow device it first drops to a lower resolution, then calls `onTooSlow`, so the decoration
- * never holds up the page itself.
+ * On a slow device it first drops to a lower resolution, then stops moving and stays as a still
+ * picture, so the decoration never holds up the page itself.
  */
 export function mountPartsScene(
   host: HTMLElement,
   slot: HTMLElement,
   onReady: () => void,
-  onTooSlow: () => void,
 ): () => void {
-  const renderer = new WebGLRenderer({
-    alpha: true,
-    antialias: true,
-    // Browsers that report having no graphics hardware throw here, which shows the photo.
-    failIfMajorPerformanceCaveat: true,
-  });
+  let still = false;
+  let renderer: WebGLRenderer;
+  try {
+    renderer = new WebGLRenderer({
+      alpha: true,
+      antialias: true,
+      failIfMajorPerformanceCaveat: true,
+    });
+  } catch {
+    // No graphics hardware: draw one still picture. Throws again if there is no WebGL at all.
+    renderer = new WebGLRenderer({ alpha: true, antialias: true });
+    still = true;
+  }
   // Slightly above 1 on ordinary screens too, for clean edges on the metal.
   renderer.setPixelRatio(Math.min(Math.max(window.devicePixelRatio, 1.25), 1.75));
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.95;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFShadowMap;
-  renderer.domElement.style.cssText = 'display:block;width:100%;height:100%';
-  host.appendChild(renderer.domElement);
+  // The canvas only covers the assembly, not the whole screen: Firefox is slow with large canvases.
+  // Scrolling moves this layer instead of redrawing the assembly in another place.
+  const layer = document.createElement('div');
+  layer.style.cssText = 'position:absolute;top:0;left:0;will-change:transform';
+  layer.appendChild(renderer.domElement);
+  host.appendChild(layer);
 
   const scene = new Scene();
   const pmrem = new PMREMGenerator(renderer);
@@ -107,7 +117,7 @@ export function mountPartsScene(
     const el = document.createElement('div');
     el.className = `part-label ${i % 2 ? 'part-label-up' : 'part-label-down'}`;
     el.textContent = entry.label;
-    host.appendChild(el);
+    layer.appendChild(el);
     return [{ ...entry, el, up: i % 2 ? 1 : -1 }];
   });
 
@@ -118,16 +128,15 @@ export function mountPartsScene(
   let width = 1;
   let height = 1;
   let heroHeight = 0;
+  let changed = true;
+  const area = { x: 0, y: 0, width: 1, height: 1 };
   const stage = { x: 0, y: 0, unit: 1, wide: true };
 
   const resize = () => {
     width = host.clientWidth || 1;
     height = host.clientHeight || 1;
-    renderer.setSize(width, height, false);
-    camera.aspect = width / height;
     // One world unit is one CSS pixel at z = 0.
     camera.fov = (2 * Math.atan(height / 2 / CAMERA_DISTANCE) * 180) / Math.PI;
-    camera.updateProjectionMatrix();
 
     const top = host.parentElement?.getBoundingClientRect().top ?? 0;
     const rect = slot.getBoundingClientRect();
@@ -141,6 +150,15 @@ export function mountPartsScene(
 
     // The near end of the shaft reaches further out than the far end.
     stage.x -= stage.unit * 0.15;
+
+    const left = Math.max(0, Math.floor(width / 2 + stage.x - stage.unit * 3.3));
+    area.x = left;
+    area.width = Math.min(width, Math.ceil(width / 2 + stage.x + stage.unit * 3.3)) - left;
+    area.y = Math.floor(stage.y - stage.unit * 1.8);
+    area.height = Math.ceil(stage.unit * 3.6);
+    renderer.setSize(area.width, area.height);
+    camera.setViewOffset(width, height, area.x, area.y, area.width, area.height);
+    changed = true;
 
     const s = stage.unit * 3.2;
     Object.assign(key.shadow.camera, {
@@ -170,7 +188,6 @@ export function mountPartsScene(
   document.addEventListener('visibilitychange', onVisibility);
 
   const point = new Vector3();
-  let blank = false;
   // A first visit has a few long pauses while the browser loads and prepares everything. Judging the
   // typical frame over a few seconds, after a warm-up, keeps those from looking like a slow device.
   let warmUp = 3000;
@@ -188,7 +205,8 @@ export function mountPartsScene(
     frameTimes = [];
     measured = 0;
     if (typical < 45) return false;
-    if (renderer.getPixelRatio() <= 1) return true;
+    // Below about 12 pictures a second, a still picture looks better than a moving one.
+    if (renderer.getPixelRatio() <= 1) return typical > 80;
     renderer.setPixelRatio(1);
     renderer.shadowMap.autoUpdate = false;
     return false;
@@ -196,10 +214,7 @@ export function mountPartsScene(
 
   const draw = () => {
     const now = performance.now();
-    if (isTooSlow(now - last)) {
-      onTooSlow();
-      return;
-    }
+    if (!still && isTooSlow(now - last)) still = true;
     const dt = Math.min((now - last) / 1000, 0.1);
     last = now;
     time += dt;
@@ -209,43 +224,41 @@ export function mountPartsScene(
     pointer.easedY += (pointer.y - pointer.easedY) * ease * 0.6;
 
     // Hero assembly: lags behind the page, closing up along the shaft before it leaves.
-    const stageY = stage.y - scroll * 0.6;
-    assembly.visible = stageY > -stage.unit * 3 && stageY < height + stage.unit * 3;
-    if (assembly.visible) {
-      const t = Math.min(Math.max(scroll / (heroHeight * 0.4), 0), 1);
-      const closed = t * t * (3 - 2 * t);
-      assembly.position.set(stage.x, height / 2 - stageY, 0);
-      assembly.scale.setScalar(stage.unit);
-      assembly.rotation.set(
-        0.32 + pointer.easedY * 0.18 + Math.sin(time * 0.4) * 0.02,
-        0.98 + pointer.easedX * 0.3 + Math.sin(time * 0.3) * 0.05 - closed * 0.35,
-        0.16,
-      );
-      const spin = time * 0.12 + scroll * 0.002;
-      shaft.rotation.z = spin * 1.6;
-      for (const { part, closed: from, open: to } of stack) {
-        part.position.z = to + (from - to) * closed;
-        part.rotation.z = spin;
-      }
-      key.target.position.copy(assembly.position);
-      key.position.copy(assembly.position).add(point.set(-500, 900, 900));
+    const shift = scroll * 0.6;
+    layer.style.transform = `translate3d(${area.x}px, ${(area.y - shift).toFixed(1)}px, 0)`;
+    if (area.y + area.height < shift || (still && !changed)) return;
+    changed = false;
 
-      assembly.updateMatrixWorld(true);
-      for (const { part, rim, el, up } of labels) {
-        // The highest or lowest point of the part's rim as seen on screen.
-        const centre = part.getWorldPosition(point).clone();
-        const lift = centre.clone().add(new Vector3(0, up * rim * stage.unit * 0.96, 0));
-        const p = lift.project(camera);
-        const x = ((p.x + 1) / 2) * width;
-        const y = ((1 - p.y) / 2) * height;
-        el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-        el.style.opacity = stage.wide ? String(Math.max(0, 1 - closed * 3)) : '0';
-      }
+    const t = Math.min(Math.max(scroll / (heroHeight * 0.4), 0), 1);
+    const closed = t * t * (3 - 2 * t);
+    assembly.position.set(stage.x, height / 2 - stage.y, 0);
+    assembly.scale.setScalar(stage.unit);
+    assembly.rotation.set(
+      0.32 + pointer.easedY * 0.18 + Math.sin(time * 0.4) * 0.02,
+      0.98 + pointer.easedX * 0.3 + Math.sin(time * 0.3) * 0.05 - closed * 0.35,
+      0.16,
+    );
+    const spin = time * 0.12 + scroll * 0.002;
+    shaft.rotation.z = spin * 1.6;
+    for (const { part, closed: from, open: to } of stack) {
+      part.position.z = to + (from - to) * closed;
+      part.rotation.z = spin;
     }
+    key.target.position.copy(assembly.position);
+    key.position.copy(assembly.position).add(point.set(-500, 900, 900));
 
-    const empty = !assembly.visible;
-    if (!(empty && blank)) renderer.render(scene, camera);
-    blank = empty;
+    assembly.updateMatrixWorld(true);
+    for (const { part, rim, el, up } of labels) {
+      // The highest or lowest point of the part's rim as seen on screen.
+      const centre = part.getWorldPosition(point).clone();
+      const lift = centre.clone().add(new Vector3(0, up * rim * stage.unit * 0.96, 0));
+      const p = lift.project(camera);
+      const x = ((p.x + 1) / 2) * area.width;
+      const y = ((1 - p.y) / 2) * area.height;
+      el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      el.style.opacity = stage.wide ? String(Math.max(0, 1 - closed * 3)) : '0';
+    }
+    renderer.render(scene, camera);
   };
 
   const observer = new ResizeObserver(resize);
