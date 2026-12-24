@@ -3,7 +3,7 @@ import { useEffect, useRef, type RefObject } from 'react';
 interface PartsBackgroundProps {
   /** Empty hero element the assembly is drawn over. */
   slot: RefObject<HTMLDivElement | null>;
-  /** Called when 3D is unavailable or too slow, so the page can show a photo instead. */
+  /** Called when 3D is unavailable, so the page can show a photo instead. */
   onFail: () => void;
 }
 
@@ -23,7 +23,7 @@ export default function PartsBackground({ slot, onFail }: PartsBackgroundProps) 
     import('../three/partsScene')
       .then(({ mountPartsScene }) => {
         if (cancelled || !host.current || !slot.current) return;
-        unmount = mountPartsScene(host.current, slot.current, show, onFail);
+        unmount = mountPartsScene(host.current, slot.current, show);
       })
       .catch(() => {
         if (!cancelled) onFail();
