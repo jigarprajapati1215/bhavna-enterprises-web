@@ -109,17 +109,17 @@ export default function Home() {
                 gaskets, couplings, bellows and custom rubber parts to industries across India. Type
                 a size, send a photo or share a drawing — we quote fast.
               </p>
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="mt-6 grid gap-3 sm:flex sm:flex-wrap">
                 <Link
                   to="/catalogue?print=1"
-                  className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-navy hover:bg-blue-50"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-navy hover:bg-blue-50"
                 >
                   <Download className="h-4 w-4" />
                   Download PDF Catalogue
                 </Link>
                 <Link
                   to="/contact#photo"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-5 py-3 text-sm font-bold text-white hover:bg-white/10"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 px-5 py-3 text-sm font-bold text-white hover:bg-white/10"
                 >
                   <Camera className="h-4 w-4" />
                   Send a photo enquiry
@@ -128,7 +128,7 @@ export default function Home() {
                   href={waLink('Hello Bhavna Group, I need a quote for rubber seals.')}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 text-sm font-bold text-slate-900 hover:bg-[#20bd5a]"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 text-sm font-bold text-slate-900 hover:bg-[#20bd5a]"
                 >
                   <MessageCircle className="h-4 w-4" />
                   WhatsApp us
@@ -163,7 +163,11 @@ export default function Home() {
       <section className="border-b border-slate-200 bg-surface">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 py-6 sm:px-6 lg:grid-cols-4 lg:px-8">
           {TRUST.map((t, i) => (
-            <Reveal key={t.title} delay={i * 80} className="flex items-start gap-3">
+            <Reveal
+              key={t.title}
+              delay={i * 80}
+              className="flex items-start gap-3 max-[379px]:flex-col max-[379px]:gap-2"
+            >
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-accent ring-1 ring-slate-200">
                 <t.icon className="h-5 w-5" />
               </span>
@@ -530,7 +534,7 @@ export default function Home() {
                 >
                   <Mail className="mt-0.5 h-5 w-5 text-accent" />
                   <span className="min-w-0">
-                    <span className="block truncate text-sm font-bold text-navy">
+                    <span className="block break-words text-sm font-bold text-navy">
                       {CONTACT.email}
                     </span>
                     <span className="block text-xs text-slate-500">

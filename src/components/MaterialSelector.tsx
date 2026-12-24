@@ -151,7 +151,7 @@ export default function MaterialSelector() {
                     setMinT(lo);
                     setMaxT(hi);
                   }}
-                  className={`rounded-full px-2.5 py-1 text-xs font-semibold ring-1 transition ${
+                  className={`rounded-full px-2.5 py-1 pointer-coarse:px-3 pointer-coarse:py-2.5 text-xs font-semibold ring-1 transition ${
                     minT === lo && maxT === hi
                       ? 'bg-accent text-white ring-accent'
                       : 'bg-slate-50 text-slate-700 ring-slate-200 hover:bg-blue-50 hover:text-accent'
@@ -233,7 +233,7 @@ export default function MaterialSelector() {
                 <Link
                   key={c.slug}
                   to={`/products/${c.slug}`}
-                  className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-navy hover:bg-blue-50 hover:text-accent"
+                  className="rounded-full bg-slate-100 px-2.5 py-1 pointer-coarse:px-3 pointer-coarse:py-2.5 text-xs font-semibold text-navy hover:bg-blue-50 hover:text-accent"
                 >
                   {c.short}
                 </Link>
@@ -247,14 +247,14 @@ export default function MaterialSelector() {
       <div className="mt-6 border-t border-slate-200 pt-5">
         <h3 className="text-sm font-bold text-navy">How the five rubbers compare</h3>
         <div className="mt-2 overflow-x-auto">
-          <table className="w-full min-w-[520px] text-left text-sm">
+          <table className="w-full text-left text-sm sm:min-w-[520px]">
             <thead>
               <tr className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
                 <th className="py-2 pr-3">Rubber</th>
                 <th className="py-2 pr-3">Temperature</th>
                 <th className="py-2 pr-3">{fluidLabel}</th>
                 <th className="py-2 pr-3">Wear</th>
-                <th className="py-2">Best for</th>
+                <th className="hidden py-2 sm:table-cell">Best for</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -271,14 +271,14 @@ export default function MaterialSelector() {
                         </span>
                       )}
                     </td>
-                    <td className="py-2.5 pr-3 text-slate-600">{m.range}</td>
+                    <td className="whitespace-nowrap py-2.5 pr-3 text-xs text-slate-600 sm:text-sm">{m.range}</td>
                     <td className="py-2.5 pr-3">
                       <Dots value={m.ratings[fluid]} />
                     </td>
                     <td className="py-2.5 pr-3">
                       <Dots value={m.ratings.wear} />
                     </td>
-                    <td className="py-2.5 text-xs text-slate-500">{m.summary}</td>
+                    <td className="hidden py-2.5 text-xs text-slate-500 sm:table-cell">{m.summary}</td>
                   </tr>
                 );
               })}

@@ -69,7 +69,7 @@ export default function Cutaways({ initial }: { initial?: CutKey }) {
               role="tab"
               aria-selected={c.key === active}
               onClick={() => setActive(c.key)}
-              className={`rounded-xl px-3.5 py-2 text-sm font-semibold transition ${
+              className={`rounded-xl px-3.5 py-2 pointer-coarse:py-2.5 text-sm font-semibold transition ${
                 c.key === active
                   ? 'bg-navy text-white'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -82,7 +82,7 @@ export default function Cutaways({ initial }: { initial?: CutKey }) {
         <button
           type="button"
           onClick={() => setPaused((p) => !p)}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-navy hover:border-accent hover:text-accent"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 pointer-coarse:py-2.5 text-xs font-semibold text-navy hover:border-accent hover:text-accent"
         >
           {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
           {paused ? 'Play animation' : 'Pause'}

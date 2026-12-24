@@ -51,12 +51,15 @@ export default function Navbar() {
       {/* Utility strip */}
       <div className="hidden lg:block bg-navy text-slate-200 text-xs">
         <div className="mx-auto max-w-7xl px-6 flex items-center justify-between py-1.5">
-          <p className="flex items-center gap-2">
+          <p className="flex items-center gap-2 whitespace-nowrap">
             <span className="font-semibold text-white">Since 1970</span>
             <span className="text-slate-500">·</span>
-            <span>Industrial rubber products &amp; seals · Manufacturing unit: Bhavna Polymers (1995)</span>
+            <span>
+              Industrial rubber products &amp; seals
+              <span className="hidden xl:inline"> · Manufacturing unit: Bhavna Polymers (1995)</span>
+            </span>
           </p>
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-5 whitespace-nowrap">
             <a href={CONTACT.tel} className="flex items-center gap-1.5 hover:text-white">
               <Phone className="h-3.5 w-3.5 text-blue-400" />
               {CONTACT.phoneDisplay}
@@ -76,13 +79,13 @@ export default function Navbar() {
       {/* Main bar */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex h-16 items-center justify-between gap-3">
-          <Link to="/" className="flex items-center gap-2.5 shrink-0">
-            <Logo size={54} className="shrink-0" />
+          <Link to="/" className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+            <Logo size={54} className="shrink-0 max-[379px]:h-11 max-[379px]:w-11" />
             <div className="leading-tight">
               <span className="block text-base sm:text-lg font-extrabold tracking-tight text-navy">
                 Bhavna Group
               </span>
-              <span className="block text-[11px] font-medium text-slate-500">
+              <span className="block text-[11px] font-medium text-slate-500 max-[359px]:hidden">
                 Bhavna Enterprises · Est. 1970
               </span>
             </div>
@@ -131,7 +134,7 @@ export default function Navbar() {
             <Link
               to="/contact"
               aria-label="Enquiry list"
-              className="relative inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 text-slate-700 hover:border-accent hover:text-accent"
+              className="relative inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 pointer-coarse:p-2.5 text-slate-700 hover:border-accent hover:text-accent"
             >
               <ClipboardList className="h-5 w-5" />
               {items.length > 0 && (
@@ -155,7 +158,7 @@ export default function Navbar() {
               onClick={() => setOpen((o) => !o)}
               aria-expanded={open}
               aria-label="Toggle menu"
-              className="lg:hidden inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 text-navy"
+              className="lg:hidden inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 pointer-coarse:p-2.5 text-navy"
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -165,7 +168,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="lg:hidden border-t border-slate-200 bg-white max-h-[calc(100vh-4rem)] overflow-y-auto">
+        <div className="lg:hidden border-t border-slate-200 bg-white max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain">
           <div className="px-4 py-3 space-y-1">
             {NAV.map((item) => (
               <NavLink
@@ -189,7 +192,7 @@ export default function Navbar() {
                 <Link
                   key={t.to}
                   to={t.to}
-                  className="block rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100"
+                  className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-100"
                 >
                   {t.label}
                 </Link>
