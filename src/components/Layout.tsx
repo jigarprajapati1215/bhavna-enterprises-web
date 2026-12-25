@@ -6,7 +6,6 @@ import Footer from './Footer';
 import VoiceAssistant from './VoiceAssistant';
 import StickyContactBar from './StickyContactBar';
 import BackToTop from './BackToTop';
-import ChatBot from './ChatBot';
 import { useEnquiry } from '../lib/enquiry';
 
 function ScrollToTop() {
@@ -56,7 +55,6 @@ export default function Layout() {
       <Footer />
       <StickyContactBar />
       <BackToTop />
-      <ChatBot />
       <EnquiryToast />
       <VoiceAssistant />
     </div>

@@ -5,8 +5,5 @@
       "destination": "/index.html"
     }
   ],
-  "functions": {
-    "api/chat.ts": { "maxDuration": 60 }
-  },
   "installCommand": "npm install --ignore-scripts"
 }
