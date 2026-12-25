@@ -13,7 +13,10 @@ import {
 } from 'lucide-react';
 import CategoryArt from '../components/CategoryArt';
 import ProductCard from '../components/ProductCard';
+import ProductTypeCard from '../components/ProductTypeCard';
+import Reveal from '../components/Reveal';
 import { CATEGORIES, getCategory } from '../data/categories';
+import { typesOf } from '../data/productTypes';
 import { INDUSTRIES } from '../data/industries';
 import { waLink } from '../data/contact';
 import { useEnquiry } from '../lib/enquiry';
@@ -57,9 +60,9 @@ export default function ProductDetail() {
   if (!category) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-16 text-center">
-        <h1 className="text-2xl font-extrabold text-navy">Category not found</h1>
+        <h1 className="heading text-4xl text-navy">Category not found</h1>
         <p className="mt-2 text-sm text-slate-600">
-          We may still make it — browse all 21 categories or message us.
+          We may still make it — browse all {CATEGORIES.length} categories or message us.
         </p>
         <Link
           to="/products"
@@ -72,6 +75,7 @@ export default function ProductDetail() {
     );
   }
 
+  const types = typesOf(category.slug);
   const related = CATEGORIES.filter(
     (c) => c.slug !== category.slug && c.industries.some((i) => category.industries.includes(i)),
   ).slice(0, 4);
@@ -88,7 +92,7 @@ export default function ProductDetail() {
   return (
     <>
       {/* Header */}
-      <section className="border-b border-slate-200 bg-surface">
+      <section className="hero-light border-b border-slate-200">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
           <nav className="flex items-center gap-2 text-xs text-slate-500" aria-label="Breadcrumb">
             <Link to="/" className="hover:text-accent">
@@ -104,16 +108,22 @@ export default function ProductDetail() {
 
           <div className="mt-4 grid gap-6 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-4">
-                <CategoryArt slug={category.slug} className="h-48 w-full sm:h-56" />
+              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-photo">
+                <CategoryArt slug={category.slug} className="aspect-[5/4] h-auto w-full" />
               </div>
             </div>
             <div className="lg:col-span-7">
-              <h1 className="text-2xl font-extrabold text-navy sm:text-4xl">{category.name}</h1>
+              <h1 className="heading text-4xl text-navy sm:text-5xl lg:text-6xl">{category.name}</h1>
               <p className="mt-1 text-sm font-semibold text-accent sm:text-base">{category.tagline}</p>
               <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
                 {category.summary}
               </p>
+              {types.length === 1 && (
+                <p className="mt-3 text-sm text-slate-600">
+                  <strong className="text-navy">{types[0].name}: </strong>
+                  {types[0].specs.join(' · ')}
+                </p>
+              )}
               <dl className="mt-4 grid gap-2 sm:grid-cols-2">
                 <div className="rounded-xl border border-slate-200 bg-white p-3">
                   <dt className="text-xs font-bold uppercase tracking-wide text-slate-400">
@@ -159,6 +169,27 @@ export default function ProductDetail() {
       </section>
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+        {/* Types */}
+        {types.length > 1 && (
+          <section className="mb-12">
+            <h2 className="heading text-3xl text-navy sm:text-5xl">
+              Choose from <em>{types.length} types</em>
+            </h2>
+            {/* Five or three cards fill one row instead of leaving one on its own. */}
+            <div
+              className={`mt-5 grid gap-4 sm:grid-cols-2 ${
+                { 3: 'lg:grid-cols-3', 5: 'lg:grid-cols-5' }[types.length] ?? 'lg:grid-cols-4'
+              }`}
+            >
+              {types.map((t, i) => (
+                <Reveal key={t.slug} delay={(i % 4) * 70}>
+                  <ProductTypeCard type={t} categorySlug={category.slug} />
+                </Reveal>
+              ))}
+            </div>
+          </section>
+        )}
+
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="min-w-0 space-y-8 lg:col-span-8">
             {/* Clean Size & Material Dropdown Selector */}
@@ -351,7 +382,7 @@ export default function ProductDetail() {
                   Illustrative values
                 </span>
               </div>
-              <div className="mt-3 overflow-hidden rounded-2xl border border-slate-200">
+              <div className="mt-3 overflow-hidden rounded-2xl border border-slate-200 bg-white">
                 <table className="w-full text-left text-sm">
                   <tbody className="divide-y divide-slate-100">
                     {category.specs.map((s) => (
@@ -370,7 +401,7 @@ export default function ProductDetail() {
             {/* Materials */}
             <section>
               <h2 className="text-lg font-extrabold text-navy sm:text-xl">Materials</h2>
-              <div className="mt-3 overflow-x-auto rounded-2xl border border-slate-200">
+              <div className="mt-3 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
                 <table className="w-full text-left text-sm">
                   <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
                     <tr>
@@ -430,7 +461,7 @@ export default function ProductDetail() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 p-4 sm:p-5">
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
               <h2 className="text-base font-extrabold text-navy">Applications</h2>
               <ul className="mt-2 space-y-1.5 text-sm text-slate-600">
                 {category.applications.map((a) => (
@@ -442,7 +473,7 @@ export default function ProductDetail() {
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 p-4 sm:p-5">
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
               <h2 className="text-base font-extrabold text-navy">Industries served</h2>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {category.industries.map((key) => {

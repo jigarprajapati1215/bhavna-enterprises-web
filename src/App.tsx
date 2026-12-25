@@ -7,6 +7,7 @@ import ProductDetail from './pages/ProductDetail';
 import Tools from './pages/Tools';
 import Industries from './pages/Industries';
 import Customers from './pages/Customers';
+import About from './pages/About';
 import Contact from './pages/Contact';
 import Catalogue from './pages/Catalogue';
 import NotFound from './pages/NotFound';
@@ -23,6 +24,7 @@ export default function App() {
             <Route path="/tools" element={<Tools />} />
             <Route path="/industries" element={<Industries />} />
             <Route path="/customers" element={<Customers />} />
+            <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/catalogue" element={<Catalogue />} />
             <Route path="*" element={<NotFound />} />

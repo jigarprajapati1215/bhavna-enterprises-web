@@ -11,30 +11,30 @@ export default function Customers() {
 
   return (
     <>
-      <section className="bg-navy py-8 text-white lg:py-12">
+      <section className="hero-light border-b border-slate-200 py-8 lg:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-bold uppercase tracking-wide text-blue-300">
+          <p className="text-xs font-bold uppercase tracking-wide text-accent">
             Our Esteemed Customers
           </p>
-          <h1 className="mt-1 text-2xl font-extrabold sm:text-4xl">
+          <h1 className="heading mt-1 text-4xl text-navy sm:text-5xl lg:text-6xl">
             Long-term industrial buyers, grouped by industry
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-slate-300 sm:text-base">
+          <p className="mt-2 max-w-2xl text-sm text-slate-600 sm:text-base">
             A wall of the kinds of companies that buy seals, gaskets and moulded rubber parts from
             Bhavna Group — earthmoving, pumps, dairy and food, pharma, sugar, steel and automobile.
           </p>
           <div className="mt-6 grid grid-cols-3 gap-3 sm:max-w-xl">
-            <div className="rounded-xl bg-white/10 p-3">
-              <p className="text-xl font-extrabold sm:text-2xl">{CUSTOMER_GROUPS.length}</p>
-              <p className="text-xs text-slate-300">Industry groups</p>
+            <div className="rounded-xl border border-slate-200 bg-white p-3">
+              <p className="heading text-3xl text-navy sm:text-4xl">{CUSTOMER_GROUPS.length}</p>
+              <p className="text-xs text-slate-600">Industry groups</p>
             </div>
-            <div className="rounded-xl bg-white/10 p-3">
-              <p className="text-xl font-extrabold sm:text-2xl">{CUSTOMER_COUNT}</p>
-              <p className="text-xs text-slate-300">Illustrative names</p>
+            <div className="rounded-xl border border-slate-200 bg-white p-3">
+              <p className="heading text-3xl text-navy sm:text-4xl">{CUSTOMER_COUNT}</p>
+              <p className="text-xs text-slate-600">Illustrative names</p>
             </div>
-            <div className="rounded-xl bg-white/10 p-3">
-              <p className="text-xl font-extrabold sm:text-2xl">{oldest}</p>
-              <p className="text-xs text-slate-300">Earliest “since” year</p>
+            <div className="rounded-xl border border-slate-200 bg-white p-3">
+              <p className="heading text-3xl text-navy sm:text-4xl">{oldest}</p>
+              <p className="text-xs text-slate-600">Earliest “since” year</p>
             </div>
           </div>
         </div>
@@ -49,7 +49,7 @@ export default function Customers() {
         <div className="mt-10 rounded-2xl bg-navy p-6 text-white sm:p-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-xl font-extrabold sm:text-2xl">Become a customer</h2>
+              <h2 className="heading text-3xl sm:text-4xl">Become a customer</h2>
               <p className="mt-1 max-w-xl text-sm text-slate-300">
                 Send us your size list, a drawing or a photo of the old part. We quote quickly and
                 keep your moulds for repeat orders.

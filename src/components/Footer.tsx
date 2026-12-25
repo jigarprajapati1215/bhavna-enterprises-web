@@ -7,7 +7,7 @@ import { TOOL_LINKS } from './Navbar';
 
 export default function Footer() {
   return (
-    <footer className="no-print bg-navy text-slate-300 pb-24 md:pb-10">
+    <footer className="no-print bg-footer text-slate-300 pb-24 md:pb-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 pt-12">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Company */}
@@ -48,7 +48,7 @@ export default function Footer() {
 
           {/* Products */}
           <div className="lg:col-span-4">
-            <h2 className="text-sm font-bold uppercase tracking-wide text-white">21 Product Categories</h2>
+            <h2 className="text-sm font-bold uppercase tracking-wide text-white">{CATEGORIES.length} Product Categories</h2>
             <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm">
               {CATEGORIES.map((c) => (
                 <li key={c.slug}>
@@ -69,7 +69,7 @@ export default function Footer() {
                   <Phone className="mt-0.5 h-4 w-4 shrink-0 text-blue-400" />
                   <span>
                     {CONTACT.phoneDisplay}
-                    <span className="block text-xs text-slate-500">Call &amp; WhatsApp</span>
+                    <span className="block text-xs text-slate-400">Call &amp; WhatsApp</span>
                   </span>
                 </a>
               </li>
@@ -109,10 +109,11 @@ export default function Footer() {
           ))}
           <Link to="/industries" className="hover:text-white">Industries</Link>
           <Link to="/customers" className="hover:text-white">Customers</Link>
+          <Link to="/about" className="hover:text-white">About</Link>
           <Link to="/contact" className="hover:text-white">RFQ / Contact</Link>
         </div>
 
-        <div className="mt-6 rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-xs leading-relaxed text-slate-400">
+        <div className="mt-6 rounded-xl border border-slate-800 bg-white/5 p-4 text-xs leading-relaxed text-slate-400">
           <strong className="text-slate-200">Demo catalogue notice:</strong> product sizes,
           technical specifications, materials and customer names shown on this website are
           illustrative examples created for demonstration. Customer names are fictional and do not
@@ -120,7 +121,7 @@ export default function Footer() {
           availability with Bhavna Enterprises before ordering.
         </div>
 
-        <p className="mt-6 text-xs text-slate-500">
+        <p className="mt-6 text-xs text-slate-400">
           © {new Date().getFullYear()} {CONTACT.legal}. All rights reserved.
         </p>
       </div>

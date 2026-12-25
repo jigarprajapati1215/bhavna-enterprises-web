@@ -234,7 +234,7 @@ export default function SizeFinder({ variant = 'page', initialQuery = '' }: Size
           </p>
           {fallback && (
             <p className="mt-1 text-xs text-slate-500">
-              Nothing matched that product name, so we searched all 21 categories.
+              Nothing matched that product name, so we searched all categories.
             </p>
           )}
 

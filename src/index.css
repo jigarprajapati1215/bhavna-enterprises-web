@@ -1,13 +1,49 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Barlow Condensed", "Inter", ui-sans-serif, sans-serif;
-  --color-navy: #0F172A;
-  --color-iblue: #1E3A8A;
-  --color-accent: #2563EB;
-  --color-surface: #F1F5F9;
+  --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+
+  --color-navy: #0a2350;
+  --color-iblue: #0f2e66;
+  --color-accent: #1d5fd8;
+  --color-page: #f7faff;
+  --color-surface: #e9f1fd;
+  --color-footer: #071a3d;
+  --color-photo: #eef1f5;
+
+  /* Tailwind's greys and blues, retuned to the brand palette so every utility matches it. */
+  --color-slate-50: #f7faff;
+  --color-slate-100: #e9f1fd;
+  --color-slate-200: #dbe4f2;
+  --color-slate-300: #c3d0e4;
+  --color-slate-400: #8c9ab2;
+  --color-slate-500: #5d6b82;
+  --color-slate-600: #5d6b82;
+  --color-slate-700: #33435f;
+  --color-slate-800: #1b2f55;
+  --color-slate-900: #0d1b33;
+  --color-blue-50: #e9f1fd;
+  --color-blue-100: #d7e5fb;
+  --color-blue-200: #b7d1fb;
+  --color-blue-300: #86b5ff;
+  --color-blue-400: #3f8cff;
+  --color-blue-700: #174fb6;
+}
+
+/* Serif display headings. The font has a single weight, so it is never set bold. */
+@utility heading {
+  --tw-leading: 1.02;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+
+  & em {
+    font-style: italic;
+    color: var(--color-accent);
+  }
 }
 
 @layer base {
@@ -18,38 +54,26 @@
   }
 
   body {
-    color: #0F172A;
-    background-color: #FFFFFF;
+    color: var(--color-slate-900);
+    background-color: var(--color-page);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 }
 
-@layer base {
-  h1,
-  h2 {
-    font-family: var(--font-display);
-    letter-spacing: 0.002em;
-  }
+/* White hero and page headers with a soft blue light on the right */
+.hero-light {
+  background-image: radial-gradient(900px 600px at 80% 35%, #dbe8ff 0%, rgba(219, 232, 255, 0) 70%),
+    linear-gradient(180deg, #ffffff 0%, var(--color-page) 100%);
 }
 
-/* Dark steel hero with a studio light behind the 3D assembly */
-.hero-steel {
-  background-image: radial-gradient(60% 75% at 78% 36%, #33425a 0%, rgba(51, 66, 90, 0) 70%),
-    linear-gradient(160deg, #0b111c 0%, #0f172a 55%, #0a0f19 100%);
-}
-
-/* Subtle technical grid backgrounds */
+/* Faint technical grid that fades out towards the edges */
 .bg-blueprint {
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
-.bg-grid-light {
-  background-image: linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
-  background-size: 22px 22px;
+  background-image: linear-gradient(to right, var(--color-slate-200) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-slate-200) 1px, transparent 1px);
+  background-size: 56px 56px;
+  opacity: 0.45;
+  mask-image: radial-gradient(ellipse at 70% 40%, #000 0%, transparent 70%);
 }
 
 /* ---------------------------------------------------------------------------
@@ -97,10 +121,10 @@
   left: 0;
   width: 0;
   white-space: nowrap;
-  font: 600 13px/1 var(--font-display);
-  letter-spacing: 0.08em;
+  font: 700 11px/1 var(--font-sans);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #cbd5e1;
+  color: var(--color-slate-500);
   display: flex;
   justify-content: center;
 }
@@ -111,7 +135,7 @@
   left: 0;
   width: 1px;
   height: 30px;
-  background: rgba(203, 213, 225, 0.55);
+  background: rgba(93, 107, 130, 0.5);
 }
 
 .part-label-up { padding-top: 0; margin-top: -48px; }

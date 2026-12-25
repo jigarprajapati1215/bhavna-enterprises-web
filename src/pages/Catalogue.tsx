@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Printer } from 'lucide-react';
 import Logo from '../components/Logo';
 import { CATEGORIES } from '../data/categories';
+import { PRODUCT_COUNT, typesOf } from '../data/productTypes';
 import { CONTACT } from '../data/contact';
 
 export default function Catalogue() {
@@ -61,7 +62,7 @@ export default function Catalogue() {
             <div className="flex items-center gap-4">
               <Logo size={72} />
               <div>
-                <h1 className="text-2xl font-extrabold text-navy">{CONTACT.legal}</h1>
+                <h1 className="heading text-4xl text-navy">{CONTACT.legal}</h1>
                 <p className="text-sm font-semibold text-iblue">
                   Industrial Rubber Products &amp; Seals — Product Catalogue
                 </p>
@@ -109,6 +110,12 @@ export default function Catalogue() {
               </span>
             </div>
             <p className="mt-1 text-xs leading-relaxed text-slate-700">{c.summary}</p>
+            <p className="mt-1 text-xs leading-relaxed text-slate-700">
+              <strong className="text-navy">Products: </strong>
+              {typesOf(c.slug)
+                .map((t) => t.name)
+                .join(' · ')}
+            </p>
 
             <div className="mt-3 grid gap-4 md:grid-cols-2">
               <div className="print-avoid">
@@ -186,7 +193,7 @@ export default function Catalogue() {
             </div>
           </div>
           <p className="mt-3 text-[11px] text-slate-500">
-            End of catalogue · 21 categories · Sizes and specifications are illustrative · No prices.
+            End of catalogue · {PRODUCT_COUNT} products in {CATEGORIES.length} categories · Sizes and specifications are illustrative · No prices.
           </p>
         </footer>
       </div>

@@ -123,7 +123,7 @@ export default function MaterialSelector() {
                   step={10}
                   value={minT}
                   onChange={(e) => setMinT(Number(e.target.value))}
-                  className="mt-2 w-full accent-[#2563EB]"
+                  className="mt-2 w-full accent-accent"
                 />
               </label>
               <label className="block">
@@ -138,7 +138,7 @@ export default function MaterialSelector() {
                   step={10}
                   value={maxT}
                   onChange={(e) => setMaxT(Number(e.target.value))}
-                  className="mt-2 w-full accent-[#2563EB]"
+                  className="mt-2 w-full accent-accent"
                 />
               </label>
             </div>
@@ -170,7 +170,7 @@ export default function MaterialSelector() {
                 type="checkbox"
                 checked={wear}
                 onChange={(e) => setWear(e.target.checked)}
-                className="mt-0.5 h-4 w-4 accent-[#2563EB]"
+                className="mt-0.5 h-4 w-4 accent-accent"
               />
               <span className="text-sm text-slate-700">
                 <span className="font-semibold text-navy">Yes — high pressure, abrasion or moving parts</span>
@@ -185,10 +185,10 @@ export default function MaterialSelector() {
         {/* Result */}
         <div className="min-w-0 lg:col-span-6">
           <div className="rounded-2xl bg-navy p-5 text-white">
-            <p className="text-xs font-semibold uppercase tracking-wide text-blue-300">
+            <p className="text-xs font-semibold uppercase tracking-wide text-blue-400">
               Recommended material
             </p>
-            <h3 className="mt-1 text-2xl sm:text-3xl font-extrabold">{info.name}</h3>
+            <h3 className="mt-1 heading text-4xl sm:text-5xl">{info.name}</h3>
             <p className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-xs font-semibold text-blue-100">
               <Flame className="h-3.5 w-3.5" />
               {info.range}

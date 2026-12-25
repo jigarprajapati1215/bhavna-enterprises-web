@@ -46,11 +46,11 @@ export default function Tools() {
 
   return (
     <>
-      <section className="bg-navy py-8 text-white lg:py-12">
+      <section className="hero-light border-b border-slate-200 py-8 lg:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-bold uppercase tracking-wide text-blue-300">Tools</p>
-          <h1 className="mt-1 text-2xl font-extrabold sm:text-4xl">{current.title}</h1>
-          <p className="mt-2 max-w-2xl text-sm text-slate-300 sm:text-base">{current.desc}</p>
+          <p className="text-xs font-bold uppercase tracking-wide text-accent">Tools</p>
+          <h1 className="heading mt-1 text-4xl text-navy sm:text-5xl lg:text-6xl">{current.title}</h1>
+          <p className="mt-2 max-w-2xl text-sm text-slate-600 sm:text-base">{current.desc}</p>
 
           <div className="mt-6 flex flex-wrap gap-1.5" role="tablist" aria-label="Tools">
             {TABS.map((t) => {
@@ -65,8 +65,8 @@ export default function Tools() {
                   onClick={() => select(t.key)}
                   className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition ${
                     active
-                      ? 'bg-white text-navy'
-                      : 'bg-white/10 text-slate-200 hover:bg-white/20'
+                      ? 'bg-navy text-white'
+                      : 'bg-white text-navy ring-1 ring-slate-200 hover:ring-accent'
                   }`}
                 >
                   <Icon className="h-4 w-4" />

@@ -30,7 +30,7 @@ export default function Contact() {
 
   const itemLines = items.map(
     (i, idx) =>
-      `${idx + 1}. ${i.name} ${i.size} mm${i.material ? ` — ${i.material}` : ''} — ${i.qty} pcs`,
+      `${idx + 1}. ${i.name}${i.size ? ` ${i.size} mm` : ''}${i.material ? ` — ${i.material}` : ''} — ${i.qty} pcs`,
   );
   const buyerLines = [
     name.trim() && `Name: ${name.trim()}`,
@@ -58,13 +58,13 @@ export default function Contact() {
 
   return (
     <>
-      <section className="bg-navy py-8 text-white lg:py-12">
+      <section className="hero-light border-b border-slate-200 py-8 lg:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-bold uppercase tracking-wide text-blue-300">RFQ / Contact</p>
-          <h1 className="mt-1 text-2xl font-extrabold sm:text-4xl">
+          <p className="text-xs font-bold uppercase tracking-wide text-accent">RFQ / Contact</p>
+          <h1 className="heading mt-1 text-4xl text-navy sm:text-5xl lg:text-6xl">
             Request a quote or send a photo
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-slate-300 sm:text-base">
+          <p className="mt-2 max-w-2xl text-sm text-slate-600 sm:text-base">
             Call, WhatsApp or email us directly — or build an enquiry list and prepare the message
             here. Nothing is sent until you press send.
           </p>
@@ -76,7 +76,7 @@ export default function Contact() {
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <a
             href={CONTACT.tel}
-            className="flex items-start gap-3 rounded-2xl border border-slate-200 p-4 hover:border-accent"
+            className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4 hover:border-accent"
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-accent">
               <Phone className="h-5 w-5" />
@@ -93,7 +93,7 @@ export default function Contact() {
             href={waLink('Hello Bhavna Group, I need a quote for rubber seals.')}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-start gap-3 rounded-2xl border border-slate-200 p-4 hover:border-accent"
+            className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4 hover:border-accent"
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-[#128C7E]">
               <MessageCircle className="h-5 w-5" />
@@ -108,7 +108,7 @@ export default function Contact() {
           </a>
           <a
             href={`mailto:${CONTACT.email}`}
-            className="flex items-start gap-3 rounded-2xl border border-slate-200 p-4 hover:border-accent"
+            className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4 hover:border-accent"
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-accent">
               <Mail className="h-5 w-5" />
@@ -125,7 +125,7 @@ export default function Contact() {
             href={CONTACT.maps}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-start gap-3 rounded-2xl border border-slate-200 p-4 hover:border-accent"
+            className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4 hover:border-accent"
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-accent">
               <MapPin className="h-5 w-5" />
@@ -186,7 +186,8 @@ export default function Contact() {
                     >
                       <div className="min-w-0">
                         <p className="text-sm font-bold text-navy">
-                          {item.name} — {item.size} mm
+                          {item.name}
+                          {item.size && ` — ${item.size} mm`}
                         </p>
                         <p className="text-xs text-slate-500">
                           {item.material || 'Material to be confirmed'} ·{' '}
@@ -337,7 +338,7 @@ export default function Contact() {
 
           {/* Address & info */}
           <aside className="space-y-6 lg:col-span-5">
-            <div className="rounded-2xl border border-slate-200 p-5">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5">
               <h2 className="text-base font-extrabold text-navy">{CONTACT.legal}</h2>
               <p className="mt-1 text-xs text-slate-500">
                 Established {CONTACT.est} · Manufacturing unit: {CONTACT.unit} (est.{' '}

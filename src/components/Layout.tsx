@@ -5,6 +5,7 @@ import Navbar from './Navbar';
 import Footer from './Footer';
 import StickyContactBar from './StickyContactBar';
 import BackToTop from './BackToTop';
+import ChatBot from './ChatBot';
 import { useEnquiry } from '../lib/enquiry';
 
 function ScrollToTop() {
@@ -26,7 +27,7 @@ function EnquiryToast() {
   const { toast, items } = useEnquiry();
   if (!toast) return null;
   return (
-    <div className="no-print fixed bottom-20 md:bottom-6 right-4 z-50 max-w-xs rounded-xl bg-navy px-4 py-3 text-white shadow-xl ring-1 ring-white/10">
+    <div className="no-print fixed bottom-44 md:bottom-28 right-4 z-50 max-w-xs rounded-xl bg-navy px-4 py-3 text-white shadow-xl ring-1 ring-white/10">
       <div className="flex items-start gap-2.5">
         <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
         <div className="text-sm">
@@ -43,7 +44,7 @@ function EnquiryToast() {
 export default function Layout() {
   const { pathname } = useLocation();
   return (
-    <div className="min-h-screen flex flex-col bg-white text-navy">
+    <div className="min-h-screen flex flex-col bg-page text-navy">
       <ScrollToTop />
       <Navbar />
       <main className="flex-1">
@@ -54,6 +55,7 @@ export default function Layout() {
       <Footer />
       <StickyContactBar />
       <BackToTop />
+      <ChatBot />
       <EnquiryToast />
     </div>
   );

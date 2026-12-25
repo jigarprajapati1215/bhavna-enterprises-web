@@ -68,7 +68,7 @@ export function EnquiryProvider({ children }: { children: ReactNode }) {
       }
       return [...prev, { ...item, key, qty: item.qty || 1 }];
     });
-    setToast(`Added: ${item.name} ${item.size}`);
+    setToast(`Added: ${item.name} ${item.size}`.trim());
   }, []);
 
   const remove = useCallback((key: string) => {

@@ -20,7 +20,7 @@ export default function BackToTop() {
       onClick={() =>
         window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'instant' : 'smooth' })
       }
-      className={`no-print fixed bottom-20 right-4 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-navy text-white shadow-lg ring-1 ring-white/20 transition duration-300 hover:bg-accent md:bottom-6 md:left-4 md:right-auto ${
+      className={`no-print fixed bottom-20 left-4 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-navy text-white shadow-lg ring-1 ring-white/20 transition duration-300 hover:bg-accent md:bottom-6 ${
         shown ? 'opacity-100' : 'invisible translate-y-3 opacity-0'
       }`}
     >

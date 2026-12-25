@@ -4,6 +4,7 @@ import SizeFinder from '../components/SizeFinder';
 import ProductCard from '../components/ProductCard';
 import Reveal from '../components/Reveal';
 import { CATEGORIES } from '../data/categories';
+import { PRODUCT_COUNT, typesOf } from '../data/productTypes';
 import { INDUSTRIES } from '../data/industries';
 
 const MATERIAL_FILTER = ['NBR', 'EPDM', 'Viton', 'Silicone', 'PU', 'NR', 'Neoprene', 'PTFE'];
@@ -26,7 +27,9 @@ export default function Products() {
     if (industry !== 'all' && !c.industries.includes(industry as never)) return false;
     if (material !== 'all' && !c.sizes.some((s) => s.materials.includes(material))) return false;
     if (search.trim()) {
-      const hay = `${c.name} ${c.tagline} ${c.summary} ${c.applications.join(' ')}`.toLowerCase();
+      const hay = `${c.name} ${c.tagline} ${c.summary} ${c.applications.join(' ')} ${typesOf(c.slug)
+        .map((t) => `${t.name} ${t.text}`)
+        .join(' ')}`.toLowerCase();
       if (!hay.includes(search.trim().toLowerCase())) return false;
     }
     return true;
@@ -36,16 +39,15 @@ export default function Products() {
 
   return (
     <>
-      <section className="bg-navy py-8 text-white lg:py-12">
+      <section className="hero-light border-b border-slate-200 py-8 lg:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-bold uppercase tracking-wide text-blue-300">Products</p>
-          <h1 className="mt-1 text-2xl font-extrabold sm:text-4xl">
-            21 categories of industrial rubber products
+          <p className="text-xs font-bold uppercase tracking-wide text-accent">Products</p>
+          <h1 className="heading mt-1 text-4xl text-navy sm:text-5xl lg:text-6xl">
+            {PRODUCT_COUNT} products in {CATEGORIES.length} categories
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-slate-300 sm:text-base">
-            Search by size, product name, industry or material. Every category lists illustrative
-            sizes, technical specifications and materials — with a WhatsApp quote button on each
-            product.
+          <p className="mt-2 max-w-2xl text-sm text-slate-600 sm:text-base">
+            Search by size, product name, industry or material. Open a category to
+            see all its types, sizes and materials, with a WhatsApp quote button on each one.
           </p>
           <div className="mt-6">
             <SizeFinder variant="page" initialQuery={q} />
@@ -63,7 +65,7 @@ export default function Products() {
                 type="text"
                 value={search}
                 onChange={(e) => update('search', e.target.value)}
-                placeholder="Filter categories (e.g. bellows, coupling, food)"
+                placeholder="Search products (e.g. X-ring, circlip, food)"
                 aria-label="Filter categories"
                 className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-9 pr-9 text-sm text-navy placeholder:text-slate-400 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
               />
@@ -142,7 +144,7 @@ export default function Products() {
             ))}
           </div>
         ) : (
-          <div className="mt-6 rounded-2xl border border-slate-200 p-8 text-center">
+          <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-8 text-center">
             <p className="text-base font-bold text-navy">No category matches these filters</p>
             <p className="mt-1 text-sm text-slate-600">
               We make custom parts — send your requirement on WhatsApp.

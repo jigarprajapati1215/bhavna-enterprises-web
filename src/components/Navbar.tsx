@@ -21,6 +21,7 @@ const NAV = [
   { to: '/tools', label: 'Tools' },
   { to: '/industries', label: 'Industries' },
   { to: '/customers', label: 'Customers' },
+  { to: '/about', label: 'About' },
   { to: '/contact', label: 'RFQ / Contact' },
 ];
 
@@ -31,7 +32,7 @@ export const TOOL_LINKS = [
 ];
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-  `px-3 py-2 text-sm font-semibold rounded-lg transition ${
+  `px-2 xl:px-3 py-2 text-sm font-semibold whitespace-nowrap rounded-lg transition ${
     isActive ? 'text-accent bg-blue-50' : 'text-slate-700 hover:text-navy hover:bg-slate-100'
   }`;
 
@@ -53,7 +54,7 @@ export default function Navbar() {
         <div className="mx-auto max-w-7xl px-6 flex items-center justify-between py-1.5">
           <p className="flex items-center gap-2 whitespace-nowrap">
             <span className="font-semibold text-white">Since 1970</span>
-            <span className="text-slate-500">·</span>
+            <span className="text-slate-400">·</span>
             <span>
               Industrial rubber products &amp; seals
               <span className="hidden xl:inline"> · Manufacturing unit: Bhavna Polymers (1995)</span>

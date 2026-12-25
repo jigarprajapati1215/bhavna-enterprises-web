@@ -1,40 +1,19 @@
-const IMAGE_MAP: Record<string, string> = {
-  'o-ring': '/images/products/o-ring.jpg',
-  'oil-seal': '/images/products/oilseal.jpg',
-  'hydraulic-pneumatic-seal': '/images/products/hydraulic.jpg',
-  diaphragm: '/images/products/diaphragm.jpg',
-  gasket: '/images/products/gasket.jpg',
-  'rubber-sheet': '/images/products/rubber.jpg',
-  'rubber-bush': '/images/products/rubbersheet.jpg',
-  'rubber-coupling': '/images/products/rubbercoupling.jpg',
-  'anti-vibration-pad': '/images/products/anti-vibration.jpg',
-  'ptfe-parts': '/images/products/ptfe.jpg',
-  'tyre-coupling': '/images/products/tyre.jpg',
-  'star-coupling': '/images/products/star-coupling.jpg',
-  'rubber-cord': '/images/products/rubber-cord.jpg',
-  'self-adhesive-strip': '/images/products/stript.jpg',
-  'hose-pipe': '/images/products/hose-pipe.jpg',
-  'tubes-rubber-sleeve': '/images/products/sleeve.jpg',
-  'mechanical-seal': '/images/products/mechnical.jpg',
-  'metal-bonded-part': '/images/products/mental.jpg',
-  'expansion-bellows': '/images/products/expension.jpg',
-  'protection-bellows': '/images/products/protection.jpg',
-  castor: '/images/products/castor.jpg',
-};
+import { typesOf } from '../data/productTypes';
 
 interface CategoryArtProps {
   slug: string;
   className?: string;
 }
 
-/** Real product photograph for each category. */
+/** Cover photo of a category: the photo of its first product type. */
 export default function CategoryArt({ slug, className = '' }: CategoryArtProps) {
-  const src = IMAGE_MAP[slug] ?? '/images/products/o-ring.jpg';
   return (
     <img
-      src={src}
+      src={`/images/types/${typesOf(slug)[0]?.slug}.webp`}
       alt={slug.replace(/-/g, ' ')}
-      className={`object-contain bg-white ${className}`}
+      width={1000}
+      height={800}
+      className={`bg-photo object-cover ${className}`}
       loading="lazy"
     />
   );

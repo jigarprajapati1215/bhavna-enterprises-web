@@ -4,7 +4,7 @@ import { CONTACT, waLink } from '../data/contact';
 /** Sticky mobile bottom bar: Call Now + WhatsApp. */
 export default function StickyContactBar() {
   return (
-    <div className="no-print fixed inset-x-0 bottom-0 z-40 md:hidden border-t border-slate-200 bg-white/95 backdrop-blur px-3 py-2 shadow-[0_-4px_16px_rgba(15,23,42,0.08)]">
+    <div className="no-print fixed inset-x-0 bottom-0 z-40 md:hidden border-t border-slate-200 bg-white/95 backdrop-blur px-3 py-2 shadow-[0_-4px_16px_rgba(10,35,80,0.08)]">
       <div className="grid grid-cols-2 gap-2">
         <a
           href={CONTACT.tel}

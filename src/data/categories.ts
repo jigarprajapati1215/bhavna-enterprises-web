@@ -335,7 +335,7 @@ const castorSizes: [number, number, number][] = [
 ];
 
 // ---------------------------------------------------------------------------
-// The 21 categories
+// Categories
 // ---------------------------------------------------------------------------
 export const CATEGORIES: Category[] = [
   {
@@ -1029,6 +1029,47 @@ export const CATEGORIES: Category[] = [
     ],
     industries: ['dairy', 'pharma', 'steel', 'auto'],
     custom: 'Castors with your plate pattern, stem size, wheel material and load.',
+  },
+  {
+    slug: 'moulded-parts-fittings',
+    name: 'Moulded Parts & Fittings',
+    short: 'Moulded Parts',
+    tagline: 'Custom moulded parts, circlips, grommets and pipe caps',
+    summary:
+      'Rubber parts moulded to your drawing or sample at Bhavna Polymers, plus the small fittings that go with them: circlips for shafts and bores, PVC grommets for panel holes, and blind caps for round and square pipes.',
+    range: 'Grommets 3 – 30 mm · pipe caps 19 – 38 mm',
+    sizeFormat: 'Nominal size, or your drawing / sample',
+    specs: [
+      { label: 'Custom parts', value: 'Developed from your drawing or sample' },
+      { label: 'Circlips', value: 'External, internal and E-type, from 4 mm' },
+      { label: 'PVC grommets', value: 'Open and closed types, 3 – 30 mm, packs of 100' },
+      { label: 'Blind caps', value: '19, 25, 32 and 38 mm, for square and round pipes' },
+    ],
+    materials: [
+      MAT.nbr,
+      MAT.epdm,
+      MAT.viton,
+      MAT.silicone,
+      MAT.pu,
+      MAT.nr,
+      MAT.neoprene,
+      { name: 'PVC', range: 'On request', use: 'Grommets and pipe caps' },
+      { name: 'Spring steel', range: 'On request', use: 'Circlips' },
+    ],
+    sizes: [
+      ...[19, 25, 32, 38].map((d) => FR(`Blind cap ${d}`, ['Rubber', 'PVC'], 'Round or square pipe')),
+      FR('Grommet 3 – 30', ['PVC'], 'Open or closed type'),
+      FR('Circlip from 4', ['Spring steel'], 'External, internal or E-type'),
+    ],
+    applications: [
+      'Machine builders and maintenance spares',
+      'Control panels and cable entries',
+      'Shaft and bearing retention',
+      'Pipe and tube furniture and frames',
+      'Import substitutes',
+    ],
+    industries: ['earthmoving', 'pumps', 'dairy', 'pharma', 'sugar', 'steel', 'auto'],
+    custom: 'Any rubber part moulded from your drawing, sample or worn-out part.',
   },
 ];
 

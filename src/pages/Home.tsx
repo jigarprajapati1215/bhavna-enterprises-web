@@ -22,13 +22,16 @@ import SizeFinder from '../components/SizeFinder';
 import HomeProductCard from '../components/HomeProductCard';
 import CategoryMarquee from '../components/CategoryMarquee';
 import PartsBackground from '../components/PartsBackground';
+import QualitySteps from '../components/QualitySteps';
 import Reveal from '../components/Reveal';
 import MaterialSelector from '../components/MaterialSelector';
 import Cutaways from '../components/Cutaways';
 import IndustryTabs from '../components/IndustryTabs';
 import ReelsSection from '../components/ReelsSection';
 import CustomerWall, { CustomerDisclaimer } from '../components/CustomerWall';
+import { STORY } from '../data/about';
 import { CATEGORIES } from '../data/categories';
+import { PRODUCT_COUNT } from '../data/productTypes';
 import { CONTACT, waLink } from '../data/contact';
 import { prefersReducedMotion } from '../lib/motion';
 
@@ -36,7 +39,7 @@ const TRUST = [
   { icon: ShieldCheck, title: 'Since 1970', text: 'Over five decades in industrial rubber' },
   { icon: Factory, title: 'Own manufacturing', text: 'Bhavna Polymers unit, est. 1995' },
   { icon: Wrench, title: 'Custom sizes', text: 'Made from your sample, drawing or size' },
-  { icon: Truck, title: '21 categories', text: 'Seals, gaskets, couplings and mouldings' },
+  { icon: Truck, title: `${PRODUCT_COUNT} products`, text: 'Seals, gaskets, couplings and mouldings' },
 ];
 
 const TOOLS = [
@@ -75,7 +78,6 @@ const STEPS = [
   },
 ];
 
-/** Each of these needs a photo at /images/featured/<slug>.jpg. */
 const FEATURED_COUNT = 8;
 
 export default function Home() {
@@ -86,17 +88,17 @@ export default function Home() {
   return (
     <div className="parts-backdrop">
       {/* Hero */}
-      <section className="hero-steel relative overflow-hidden bg-navy text-white">
+      <section className="hero-light relative overflow-hidden border-b border-slate-200">
         <div className="absolute inset-0 bg-blueprint" />
         <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-14">
           <div className="grid gap-6 lg:grid-cols-12 lg:gap-y-10">
             <div className="anim-rise lg:col-span-7">
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-blue-200 ring-1 ring-white/15">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-bold text-accent ring-1 ring-slate-200">
                 Since {CONTACT.est} · {CONTACT.city}
               </span>
-              <h1 className="mt-4 text-balance text-4xl font-extrabold leading-[1.05] sm:text-5xl lg:text-6xl">
+              <h1 className="heading mt-4 text-5xl text-navy sm:text-6xl lg:text-7xl">
                 Industrial rubber seals and moulded parts,{' '}
-                <span className="text-blue-400">made to your size.</span>
+                <em>made to your size.</em>
               </h1>
             </div>
 
@@ -104,7 +106,7 @@ export default function Home() {
               className="anim-rise order-3 lg:order-none lg:col-span-7"
               style={{ animationDelay: '120ms' }}
             >
-              <p className="max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+              <p className="max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
                 Bhavna Enterprises (Bhavna Group) supplies O rings, oil seals, hydraulic seals,
                 gaskets, couplings, bellows and custom rubber parts to industries across India. Type
                 a size, send a photo or share a drawing — we quote fast.
@@ -112,14 +114,14 @@ export default function Home() {
               <div className="mt-6 grid gap-3 sm:flex sm:flex-wrap">
                 <Link
                   to="/catalogue?print=1"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-navy hover:bg-blue-50"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-bold text-white hover:bg-blue-700"
                 >
                   <Download className="h-4 w-4" />
                   Download PDF Catalogue
                 </Link>
                 <Link
                   to="/contact#photo"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 px-5 py-3 text-sm font-bold text-white hover:bg-white/10"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-blue-100 bg-white px-5 py-3 text-sm font-bold text-navy hover:border-accent"
                 >
                   <Camera className="h-4 w-4" />
                   Send a photo enquiry
@@ -144,7 +146,7 @@ export default function Home() {
                 <img
                   src="/images/hero-seals.jpg"
                   alt="Assortment of rubber O rings, oil seals, gaskets and rubber sheet"
-                  className="anim-fade h-full w-full rounded-2xl object-cover shadow-2xl ring-1 ring-white/20 lg:h-auto"
+                  className="anim-fade h-full w-full rounded-2xl object-cover shadow-2xl ring-1 ring-slate-200 lg:h-auto"
                 />
               )}
             </div>
@@ -185,19 +187,19 @@ export default function Home() {
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="text-xs font-bold uppercase tracking-wide text-accent">Products</p>
-            <h2 className="mt-1 text-3xl font-extrabold text-navy sm:text-4xl">
-              21 product categories, one supplier
+            <h2 className="mt-1 heading text-4xl text-navy sm:text-5xl lg:text-6xl">
+              {PRODUCT_COUNT} products, <em>one supplier</em>
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-slate-600 sm:text-base">
-              Every card opens a full size list, technical specifications and materials — with a
-              WhatsApp quote button on each product.
+              Pick a product to see every type we supply, with sizes, materials and a WhatsApp quote
+              button on each one.
             </p>
           </div>
           <Link
             to="/products"
             className="inline-flex items-center gap-1.5 text-sm font-bold text-accent hover:underline"
           >
-            View all 21 categories
+            View all {CATEGORIES.length} categories
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -217,7 +219,7 @@ export default function Home() {
             to="/products"
             className="inline-flex items-center gap-2 rounded-xl bg-navy px-6 py-3.5 text-sm font-bold text-white hover:bg-iblue"
           >
-            Browse all 21 categories
+            Browse all {CATEGORIES.length} categories
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -227,8 +229,8 @@ export default function Home() {
       <section className="bg-surface py-12 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-bold uppercase tracking-wide text-accent">Sales tools</p>
-          <h2 className="mt-1 text-3xl font-extrabold text-navy sm:text-4xl">
-            Find the right part without a catalogue
+          <h2 className="mt-1 heading text-4xl text-navy sm:text-5xl lg:text-6xl">
+            Find the right part <em>without a catalogue</em>
           </h2>
           <div className="mt-6 grid gap-4 md:grid-cols-3">
             {TOOLS.map((t, i) => (
@@ -259,8 +261,8 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="mb-6 max-w-2xl">
           <p className="text-xs font-bold uppercase tracking-wide text-accent">Material Selector</p>
-          <h2 className="mt-1 text-3xl font-extrabold text-navy sm:text-4xl">
-            Not sure which rubber? Pick the fluid and temperature
+          <h2 className="mt-1 heading text-4xl text-navy sm:text-5xl lg:text-6xl">
+            Not sure which rubber? <em>Pick the fluid and temperature</em>
           </h2>
           <p className="mt-2 text-sm text-slate-600 sm:text-base">
             Get an instant recommendation — NBR, EPDM, Viton, Silicone or PU — with the technical
@@ -277,11 +279,11 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5">
-              <p className="text-xs font-bold uppercase tracking-wide text-blue-300">
+              <p className="text-xs font-bold uppercase tracking-wide text-blue-400">
                 How to order
               </p>
-              <h2 className="mt-1 text-3xl font-extrabold sm:text-4xl">
-                Three steps from size to dispatch
+              <h2 className="mt-1 heading text-4xl sm:text-5xl lg:text-6xl [&_em]:text-blue-400">
+                Three steps from <em>size to dispatch</em>
               </h2>
               <ol className="mt-6 space-y-4">
                 {STEPS.map((s, i) => (
@@ -339,8 +341,8 @@ export default function Home() {
           <p className="text-xs font-bold uppercase tracking-wide text-accent">
             Animated Cut-Aways
           </p>
-          <h2 className="mt-1 text-3xl font-extrabold text-navy sm:text-4xl">
-            See how each part actually works
+          <h2 className="mt-1 heading text-4xl text-navy sm:text-5xl lg:text-6xl">
+            See how each part <em>actually works</em>
           </h2>
           <p className="mt-2 text-sm text-slate-600 sm:text-base">
             Five 3D animations — O-ring, oil seal, U seal, wiper and star coupling — to share with
@@ -358,8 +360,8 @@ export default function Home() {
           <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
             <div className="max-w-2xl">
               <p className="text-xs font-bold uppercase tracking-wide text-accent">Industries</p>
-              <h2 className="mt-1 text-3xl font-extrabold text-navy sm:text-4xl">
-                What each industry buys from us
+              <h2 className="mt-1 heading text-4xl text-navy sm:text-5xl lg:text-6xl">
+                What each industry <em>buys from us</em>
               </h2>
               <p className="mt-2 text-sm text-slate-600 sm:text-base">
                 Pick an industry to see the specific rubber parts, typical sizes and materials.
@@ -384,8 +386,8 @@ export default function Home() {
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="text-xs font-bold uppercase tracking-wide text-accent">Instagram Reels</p>
-            <h2 className="mt-1 text-3xl font-extrabold text-navy sm:text-4xl">
-              Watch {CONTACT.instagramHandle}
+            <h2 className="mt-1 heading text-4xl text-navy sm:text-5xl lg:text-6xl">
+              Watch <em>{CONTACT.instagramHandle}</em>
             </h2>
             <p className="mt-2 text-sm text-slate-600 sm:text-base">
               Product reels, shop-floor clips and quick measuring tips.
@@ -406,6 +408,31 @@ export default function Home() {
         </Reveal>
       </section>
 
+      {/* About */}
+      <section className="border-t border-slate-200 bg-white py-12 lg:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 grid gap-4 lg:grid-cols-2 lg:items-end lg:gap-12">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wide text-accent">Our story</p>
+              <h2 className="heading mt-1 text-4xl text-navy sm:text-5xl lg:text-6xl">
+                A trading desk in 1970. A <em>manufacturer</em> today.
+              </h2>
+            </div>
+            <div>
+              <p className="text-sm text-slate-600 sm:text-base">{STORY}</p>
+              <Link
+                to="/about"
+                className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-accent hover:underline"
+              >
+                Our story, owners and quality
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+          <QualitySteps />
+        </div>
+      </section>
+
       {/* Customers */}
       <section className="bg-surface py-12 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -414,8 +441,8 @@ export default function Home() {
               <p className="text-xs font-bold uppercase tracking-wide text-accent">
                 Our Esteemed Customers
               </p>
-              <h2 className="mt-1 text-3xl font-extrabold text-navy sm:text-4xl">
-                Long-term industrial buyers, by industry
+              <h2 className="mt-1 heading text-4xl text-navy sm:text-5xl lg:text-6xl">
+                Long-term industrial buyers, <em>by industry</em>
               </h2>
             </div>
             <Link
@@ -438,21 +465,21 @@ export default function Home() {
         <Reveal className="overflow-hidden rounded-2xl bg-navy text-white">
           <div className="grid lg:grid-cols-12 lg:items-center">
             <div className="p-6 sm:p-8 lg:col-span-7 lg:p-10">
-              <p className="text-xs font-bold uppercase tracking-wide text-blue-300">
+              <p className="text-xs font-bold uppercase tracking-wide text-blue-400">
                 PDF Catalogue
               </p>
-              <h2 className="mt-1 text-3xl font-extrabold sm:text-4xl">
-                Download the complete catalogue
+              <h2 className="mt-1 heading text-4xl sm:text-5xl lg:text-6xl [&_em]:text-blue-400">
+                Download the <em>complete catalogue</em>
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
-                All 21 categories with sizes, technical specifications and materials — no prices,
+                All {CATEGORIES.length} categories with sizes, technical specifications and materials — no prices,
                 ready to forward to your purchase or maintenance team. Opens a clean print view;
                 choose “Save as PDF”.
               </p>
               <ul className="mt-4 space-y-1.5 text-sm text-slate-300">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 text-blue-400" />
-                  21 categories, sizes and materials
+                  {CATEGORIES.length} categories, sizes and materials
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 text-blue-400" />
@@ -479,7 +506,7 @@ export default function Home() {
                 </Link>
               </div>
             </div>
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-5 lg:self-stretch">
               <img
                 src="/images/about.jpg"
                 alt="Engineer inspecting parts in an industrial plant"
@@ -496,8 +523,8 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
-              <h2 className="text-3xl font-extrabold text-navy sm:text-4xl">
-                Send us your size, photo or drawing
+              <h2 className="heading text-4xl text-navy sm:text-5xl lg:text-6xl">
+                Send us your <em>size, photo or drawing</em>
               </h2>
               <p className="mt-2 text-sm text-slate-600 sm:text-base">
                 We reply with material options, price and lead time. Custom moulding from samples
@@ -506,7 +533,7 @@ export default function Home() {
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
                 <a
                   href={CONTACT.tel}
-                  className="flex items-start gap-3 rounded-xl border border-slate-200 p-4 hover:border-accent"
+                  className="flex items-start gap-3 rounded-xl border border-slate-200 bg-page p-4 hover:border-accent"
                 >
                   <Phone className="mt-0.5 h-5 w-5 text-accent" />
                   <span>
@@ -520,7 +547,7 @@ export default function Home() {
                   href={waLink('Hello Bhavna Group, I need a quote for rubber seals.')}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start gap-3 rounded-xl border border-slate-200 p-4 hover:border-accent"
+                  className="flex items-start gap-3 rounded-xl border border-slate-200 bg-page p-4 hover:border-accent"
                 >
                   <MessageCircle className="mt-0.5 h-5 w-5 text-[#128C7E]" />
                   <span>
@@ -530,7 +557,7 @@ export default function Home() {
                 </a>
                 <a
                   href={`mailto:${CONTACT.email}`}
-                  className="flex items-start gap-3 rounded-xl border border-slate-200 p-4 hover:border-accent"
+                  className="flex items-start gap-3 rounded-xl border border-slate-200 bg-page p-4 hover:border-accent"
                 >
                   <Mail className="mt-0.5 h-5 w-5 text-accent" />
                   <span className="min-w-0">
@@ -546,7 +573,7 @@ export default function Home() {
                   href={CONTACT.maps}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start gap-3 rounded-xl border border-slate-200 p-4 hover:border-accent"
+                  className="flex items-start gap-3 rounded-xl border border-slate-200 bg-page p-4 hover:border-accent"
                 >
                   <MapPin className="mt-0.5 h-5 w-5 text-accent" />
                   <span>

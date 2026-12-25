@@ -1,6 +1,7 @@
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Download, MessageCircle } from 'lucide-react';
 import IndustryTabs from '../components/IndustryTabs';
+import { CATEGORIES } from '../data/categories';
 import { INDUSTRIES, type IndustryKey } from '../data/industries';
 import { waLink } from '../data/contact';
 
@@ -11,13 +12,13 @@ export default function Industries() {
 
   return (
     <>
-      <section className="bg-navy py-8 text-white lg:py-12">
+      <section className="hero-light border-b border-slate-200 py-8 lg:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-bold uppercase tracking-wide text-blue-300">Industries</p>
-          <h1 className="mt-1 text-2xl font-extrabold sm:text-4xl">
+          <p className="text-xs font-bold uppercase tracking-wide text-accent">Industries</p>
+          <h1 className="heading mt-1 text-4xl text-navy sm:text-5xl lg:text-6xl">
             Rubber parts by industry
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-slate-300 sm:text-base">
+          <p className="mt-2 max-w-2xl text-sm text-slate-600 sm:text-base">
             Earthmoving, pumps and water, dairy and food, pharma, sugar, steel and automobile —
             each with the specific rubber parts, typical sizes and materials that industry buys.
           </p>
@@ -57,7 +58,7 @@ export default function Industries() {
           <div className="rounded-2xl border border-slate-200 bg-surface p-5">
             <h2 className="text-lg font-extrabold text-navy">Share the catalogue with your team</h2>
             <p className="mt-1 text-sm text-slate-600">
-              All 21 categories with sizes and materials, no prices — print or save as PDF.
+              All {CATEGORIES.length} categories with sizes and materials, no prices — print or save as PDF.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               <Link

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import CategoryArt from './CategoryArt';
+import TypeCount from './TypeCount';
 import { waLink } from '../data/contact';
 import type { Category } from '../data/categories';
 
@@ -9,10 +10,11 @@ export default function ProductCard({ category }: { category: Category }) {
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-lg">
       <Link
         to={`/products/${category.slug}`}
-        className="block overflow-hidden bg-surface p-2"
+        className="relative block overflow-hidden bg-photo"
         aria-label={`${category.name} sizes and specifications`}
       >
-        <CategoryArt slug={category.slug} className="h-32 w-full transition duration-500 group-hover:scale-105" />
+        <TypeCount slug={category.slug} />
+        <CategoryArt slug={category.slug} className="aspect-[5/4] h-auto w-full transition duration-500 group-hover:scale-[1.06]" />
       </Link>
       <div className="flex flex-1 flex-col p-4">
         <h3 className="text-base font-bold text-navy">
@@ -41,7 +43,7 @@ export default function ProductCard({ category }: { category: Category }) {
             to={`/products/${category.slug}`}
             className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-navy px-3 py-2.5 text-sm font-semibold text-white transition hover:bg-iblue"
           >
-            View sizes &amp; specs
+            View types &amp; sizes
             <ArrowRight className="h-4 w-4" />
           </Link>
           <a
